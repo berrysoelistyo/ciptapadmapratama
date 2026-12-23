@@ -1013,6 +1013,14 @@
         .btn-gmail { background: linear-gradient(100deg, #b3261e 0%, #d93025 55%, #ea5a47 100%); }
         .btn-instagram .social-ico { color: #8a3ab9; }
         .btn-gmail .social-ico { color: #d93025; }
+    
+        /* ===== Revisi 4: label 360 sejajar dengan tombol 3D/Photo ===== */
+        @media screen and (max-width: 359px) { .viewer-stage .badge-3d-hint.badge-3d-hint { font-size: 8.5px; padding: 0 6px; gap: 4px; line-height: 1.2; } }
+        @media screen and (max-width: 600px) {
+            .viewer-stage .badge-3d-hint { top: 16px; right: auto; bottom: auto; left: 10px; height: 36px; box-sizing: border-box; max-width: calc(100% - 176px); padding: 0 10px; gap: 6px; display: flex; align-items: center; white-space: normal; font-size: 10.5px; line-height: 1.3; }
+            .viewer-stage .badge-3d-hint .dot-live { flex-shrink: 0; }
+            .viewer-stage .mode-switch { top: 16px; right: 10px; }
+        }
     </style>
 </head>
 <body>
