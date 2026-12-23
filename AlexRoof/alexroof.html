@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlexRoof - Aplikasi Atap | CV. Cipta Padma Pratama</title>
+    <style>
+        /* ================= PALET WARNA & VARIABEL CPP ================= */
+        :root {
+            --cpp-cyan: rgb(0, 168, 232);
+            --cpp-cyan-dark: rgb(0, 138, 194);
+            --cpp-cyan-soft: rgba(0, 168, 232, 0.08);
+            --cpp-navy: rgb(18, 38, 64);
+            --cpp-charcoal: rgb(30, 34, 41);
+            --cpp-muted: rgb(100, 108, 120);
+            --cpp-bg-light: rgb(247, 248, 250);
+            --cpp-border: rgb(230, 234, 240);
+            --wa-green: rgb(31, 138, 91);
+            --wa-green-dark: rgb(24, 114, 75);
+            --white: rgb(255, 255, 255);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--cpp-charcoal);
+            background-color: var(--white);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ================= ANIMASI SCROLL REVEAL KREATIF ================= */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(38px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-46px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-left.is-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(46px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-right.is-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+
+        /* ================= NAVBAR MINIMALIS & DROPDOWN PRODUK ================= */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--cpp-border);
+        }
+
+        .logo img {
+            height: 52px;
+            width: auto;
+        }
+
+        .menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 42px;
+        }
+
+        .menu > li {
+            position: relative;
+        }
+
+        .menu > li > a {
+            color: var(--cpp-charcoal);
+            font-weight: 700;
+            font-size: 16px;
+            padding: 10px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s ease;
+        }
+
+        .menu > li > a:hover,
+        .menu > li > a.active {
+            color: var(--cpp-cyan);
+        }
+
+        .arrow-down {
+            font-size: 11px;
+            transition: transform 0.25s ease;
+        }
+
+        .dropdown:hover .arrow-down {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown Menu Produk */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: -16px;
+            min-width: 260px;
+            background-color: var(--white);
+            border: 1px solid var(--cpp-border);
+            border-radius: 14px;
+            padding: 10px;
+            list-style: none;
+            box-shadow: 0 16px 36px rgba(18, 38, 64, 0.12);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.25s ease;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: var(--cpp-charcoal);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .dropdown-menu li a:hover,
+        .dropdown-menu li a.current-item {
+            background-color: var(--cpp-cyan-soft);
+            color: var(--cpp-cyan-dark);
+        }
+
+        .dropdown-menu strong {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .dropdown-menu span {
+            display: block;
+            font-size: 12px;
+            color: var(--cpp-muted);
+        }
+
+        /* Tombol CTA WhatsApp Navbar */
+        .btn-wa-nav {
+            background-color: var(--wa-green);
+            color: var(--white);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(31, 138, 91, 0.18);
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .btn-wa-nav:hover {
+            background-color: var(--wa-green-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-wa-nav img {
+            width: 26px;
+            height: 26px;
+            object-fit: contain;
+            transform: scale(1.45);
+            transform-origin: center;
+        }
+
+        /* ================= BREADCRUMB BAR ================= */
+        .breadcrumb-bar {
+            background-color: var(--cpp-bg-light);
+            border-bottom: 1px solid var(--cpp-border);
+            padding: 14px 0;
+            font-size: 13.5px;
+            color: var(--cpp-muted);
+        }
+
+        .breadcrumb-bar a {
+            color: var(--cpp-muted);
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .breadcrumb-bar a:hover {
+            color: var(--cpp-cyan);
+        }
+
+        .breadcrumb-bar span.sep {
+            margin: 0 10px;
+            color: rgb(180, 188, 200);
+        }
+
+        .breadcrumb-bar strong {
+            color: var(--cpp-navy);
+        }
+
+        /* ================= SECTION 1: PRODUCT SHOWCASE & INTERACTIVE 3D 360 VIEWER ================= */
+        .product-showcase {
+            padding: 65px 0 90px 0;
+            background-color: var(--white);
+        }
+
+        .showcase-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 56px;
+        }
+
+        /* Kolom Kiri: Stage 3D 360° & Foto Asli */
+        .viewer-column {
+            width: 54%;
+        }
+
+        .viewer-stage {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            background: radial-gradient(circle at 50% 42%, rgb(255, 255, 255) 0%, rgb(241, 245, 250) 75%, rgb(232, 238, 246) 100%);
+            border: 1px solid var(--cpp-border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 18px 42px rgba(18, 38, 64, 0.08);
+        }
+
+        #canvas-3d-container {
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        #canvas-3d-container:active {
+            cursor: grabbing;
+        }
+
+        /* Tampilan Foto Asli (Opsional saat user klik switch ke Photo) */
+        .photo-view-box {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 36px;
+            background-color: var(--white);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-view-box.active {
+            display: flex;
+        }
+
+        .photo-view-box img {
+            max-height: 340px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Badge Petunjuk Interaksi 3D (Elegan, Minimalis & Ringkas) */
+        .badge-3d-hint {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--cpp-border);
+            color: var(--cpp-muted);
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            padding: 6px 13px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            pointer-events: none;
+        }
+
+        .badge-3d-hint .dot-live {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--cpp-cyan);
+        }
+
+        /* Switch Mode 3D / Photo di Pojok Kanan Atas */
+        .mode-switch {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--cpp-border);
+            border-radius: 30px;
+            padding: 4px;
+            display: inline-flex;
+            gap: 4px;
+            box-shadow: 0 4px 14px rgba(18, 38, 64, 0.08);
+        }
+
+        .mode-btn {
+            border: none;
+            background: transparent;
+            color: var(--cpp-muted);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background-color: var(--cpp-navy);
+            color: var(--white);
+        }
+
+        /* Bar Kontrol Bawah untuk Putar / Reset 3D */
+        .viewer-controls {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
+            border: 1px solid var(--cpp-border);
+            border-radius: 30px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(18, 38, 64, 0.08);
+        }
+
+        .ctrl-btn {
+            border: none;
+            background-color: transparent;
+            color: var(--cpp-navy);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .ctrl-btn:hover {
+            background-color: var(--cpp-cyan-soft);
+            color: var(--cpp-cyan-dark);
+        }
+
+        .ctrl-btn.active-toggle {
+            background-color: var(--cpp-cyan);
+            color: var(--white);
+        }
+
+        .ctrl-divider {
+            width: 1px;
+            height: 16px;
+            background-color: var(--cpp-border);
+        }
+
+        /* Kolom Kanan: Info Produk AlexRoof */
+        .product-info-column {
+            width: 46%;
+        }
+
+        .category-pill {
+            display: inline-block;
+            background-color: var(--cpp-cyan-soft);
+            color: var(--cpp-cyan-dark);
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .product-info-column h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--cpp-navy);
+            margin: 0 0 14px 0;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+        }
+
+        .product-lead {
+            font-size: 16px;
+            color: var(--cpp-muted);
+            margin: 0 0 24px 0;
+            line-height: 1.7;
+        }
+
+        /* Ringkasan 3 Angka Dimensi Cepat */
+        .quick-metrics {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .metric-box {
+            flex: 1;
+            background-color: var(--cpp-bg-light);
+            border: 1px solid var(--cpp-border);
+            border-radius: 16px;
+            padding: 14px 16px;
+        }
+
+        .metric-box span {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--cpp-muted);
+            margin-bottom: 4px;
+        }
+
+        .metric-box strong {
+            display: block;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--cpp-cyan-dark);
+        }
+
+        .feature-bullets {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+        }
+
+        .feature-bullets li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 11px;
+            font-size: 15px;
+            color: var(--cpp-charcoal);
+        }
+
+        .feature-bullets li:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-bullets li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--cpp-cyan);
+        }
+
+        .cta-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-wa-product {
+            background-color: var(--wa-green);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 18px rgba(31, 138, 91, 0.22);
+            transition: all 0.25s ease;
+        }
+
+        .btn-wa-product:hover {
+            background-color: var(--wa-green-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-wa-product img {
+            width: 26px;
+            height: 26px;
+            object-fit: contain;
+            transform: scale(1.45);
+            transform-origin: center;
+        }
+
+        .btn-outline-spec {
+            border: 1.5px solid var(--cpp-border);
+            color: var(--cpp-navy);
+            padding: 13px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14.5px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-spec:hover {
+            border-color: var(--cpp-cyan);
+            color: var(--cpp-cyan-dark);
+        }
+
+        /* ================= SECTION 2: TECHNICAL DRAWING & SPECIFICATIONS ================= */
+        .tech-section {
+            padding: 90px 0;
+            background-color: var(--cpp-bg-light);
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 48px auto;
+        }
+
+        .eyebrow-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--cpp-cyan);
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--cpp-charcoal);
+            margin: 0;
+        }
+
+        /* Kartu Gambar Teknik Penampang */
+        .drawing-card {
+            background-color: var(--white);
+            border-radius: 22px;
+            padding: 38px 42px;
+            border: 1px solid var(--cpp-border);
+            box-shadow: 0 10px 30px rgba(18, 38, 64, 0.04);
+            margin-bottom: 36px;
+            text-align: center;
+        }
+
+        .drawing-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--cpp-border);
+            text-align: left;
+        }
+
+        .drawing-card-header h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--cpp-navy);
+            margin: 0;
+        }
+
+        .drawing-card-header span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--cpp-muted);
+            background-color: var(--cpp-bg-light);
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .drawing-image-wrap {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 16px 0;
+        }
+
+        .drawing-image-wrap img {
+            width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        /* Tabel Spesifikasi Teknis & Kartu Jaminan Mutu */
+        .spec-layout {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 32px;
+        }
+
+        .spec-table-card {
+            width: 62%;
+            background-color: var(--white);
+            border-radius: 22px;
+            padding: 34px 36px;
+            border: 1px solid var(--cpp-border);
+            border-top: 4px solid var(--cpp-cyan);
+            box-shadow: 0 10px 30px rgba(18, 38, 64, 0.04);
+        }
+
+        .spec-table-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--cpp-navy);
+            margin: 0 0 20px 0;
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .spec-table tr {
+            border-bottom: 1px solid var(--cpp-border);
+        }
+
+        .spec-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .spec-table th {
+            text-align: left;
+            padding: 13px 12px 13px 0;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--cpp-charcoal);
+            width: 42%;
+        }
+
+        .spec-table td {
+            padding: 13px 0;
+            font-size: 14.5px;
+            color: var(--cpp-muted);
+        }
+
+        .spec-table td strong {
+            color: var(--cpp-navy);
+        }
+
+        /* Kartu Standar Manufaktur & Prinsipal */
+        .standard-side-card {
+            width: 38%;
+            background-color: var(--white);
+            border-radius: 22px;
+            padding: 34px 32px;
+            border: 1px solid var(--cpp-border);
+            border-top: 4px solid var(--cpp-cyan);
+            box-shadow: 0 10px 30px rgba(18, 38, 64, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .standard-side-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--cpp-navy);
+            margin: 0 0 12px 0;
+        }
+
+        .standard-side-card p {
+            font-size: 14.5px;
+            color: var(--cpp-muted);
+            margin: 0 0 22px 0;
+            line-height: 1.65;
+        }
+
+        .principal-mini-logos {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 16px 18px;
+            background-color: var(--cpp-bg-light);
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .principal-mini-logos img {
+            height: 46px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .custom-order-note {
+            font-size: 13.5px;
+            color: var(--cpp-navy);
+            background-color: var(--cpp-cyan-soft);
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        /* ================= SECTION 3: EXPLORE OTHER PRODUCTS ================= */
+        .other-products-section {
+            padding: 90px 0;
+            background-color: var(--white);
+        }
+
+        .other-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .other-card {
+            flex: 1;
+            background-color: var(--cpp-bg-light);
+            border: 1px solid var(--cpp-border);
+            border-radius: 18px;
+            padding: 24px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+
+        .other-card:hover {
+            transform: translateY(-5px);
+            background-color: var(--white);
+            box-shadow: 0 14px 30px rgba(18, 38, 64, 0.08);
+        }
+
+        .other-card span {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--cpp-muted);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .other-card h4 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--cpp-cyan);
+            margin: 0 0 14px 0;
+        }
+
+        .other-card-link {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--cpp-navy);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .other-card:hover .other-card-link {
+            color: var(--cpp-cyan-dark);
+        }
+
+        /* ================= FOOTER MINIMALIS ================= */
+        .footer {
+            background-color: var(--white);
+            border-top: 1px solid var(--cpp-border);
+            padding: 75px 0 32px 0;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 48px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid var(--cpp-border);
+        }
+
+        .footer-brand {
+            width: 36%;
+        }
+
+        .footer-brand img {
+            height: 46px;
+            margin-bottom: 18px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--cpp-muted);
+            margin: 0;
+        }
+
+        .footer-col {
+            width: 20%;
+        }
+
+        .footer-col.contact-col {
+            width: 28%;
+        }
+
+        .footer-col h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--cpp-cyan);
+            margin: 0 0 16px 0;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--cpp-muted);
+        }
+
+        .footer-col ul li a {
+            color: var(--cpp-muted);
+            transition: color 0.2s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--cpp-cyan);
+        }
+
+        .footer-bottom {
+            padding-top: 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--cpp-muted);
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+        @media screen and (max-width: 980px) {
+            .navbar {
+                flex-direction: column;
+                gap: 14px;
+                padding: 16px 5%;
+            }
+            .menu {
+                gap: 24px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .showcase-grid,
+            .spec-layout,
+            .other-grid,
+            .footer-grid {
+                flex-direction: column;
+            }
+            .viewer-column,
+            .product-info-column,
+            .spec-table-card,
+            .standard-side-card,
+            .other-card,
+            .footer-brand,
+            .footer-col,
+            .footer-col.contact-col {
+                width: 100%;
+            }
+            .viewer-stage {
+                height: 360px;
+            }
+            .drawing-card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            .product-info-column h1 {
+                font-size: 32px;
+            }
+            .quick-metrics {
+                flex-direction: column;
+            }
+            .viewer-controls {
+                width: 92%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+    
+        /* ===== Revisi ===== */
+        .navbar { background-color: #ffffff; backdrop-filter: none; }
+        .brand-group { display: flex; align-items: center; gap: 14px; }
+        .brand-group .brand-alex { height: 44px; width: auto; border-left: 1px solid var(--cpp-border); padding-left: 14px; }
+        .product-card { cursor: pointer; }
+        .partner-logo-item img:hover { transform: none; }
+        .partner-logo-item img[src="logokaryamas.jpg"] { filter: brightness(1.06) contrast(1.08); }
+        .btn-wa-product, .btn-outline-spec { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 52px; transition: all 0.2s ease; }
+        .btn-outline-spec:hover { transform: translateY(-2px); }
+        .principal-mini-logos { flex-wrap: wrap; justify-content: center; }
+        .principal-mini-logos img { max-width: 100%; min-width: 0; }
+        @media (hover: none) {
+            .dropdown:hover .dropdown-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+            .dropdown.open .dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+        }
+        @media screen and (max-width: 600px) {
+            .badge-3d-hint { top: 68px; white-space: nowrap; font-size: 11px; }
+            .brand-group .logo img { height: 44px; }
+            .brand-group .brand-alex { height: 36px; }
+        }
+    
+        /* ===== Revisi 2 ===== */
+        html, body { overflow-x: clip; }
+        .brand-group .brand-alex { height: 52px; width: auto; object-fit: contain; mix-blend-mode: multiply; }
+        .cta-actions > .btn-wa-product, .cta-actions > .btn-outline-spec { width: 240px; height: 52px; padding: 0 16px; }
+        .cta-actions > .btn-wa-product:hover, .cta-actions > .btn-outline-spec:hover { transform: translateY(-2px); }
+        .cta-actions > .btn-outline-spec:hover { background-color: var(--cpp-cyan); border-color: var(--cpp-cyan); color: #ffffff; }
+        .social-stack { display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
+        .btn-social { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 220px; height: 52px; border-radius: 30px; color: #ffffff; font-weight: 700; font-size: 15px; box-shadow: 0 6px 18px rgba(18, 38, 64, 0.18); transition: transform 0.25s ease, filter 0.25s ease; }
+        .btn-social:hover { transform: translateY(-2px); filter: brightness(1.07); }
+        .btn-social svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .btn-instagram { background: linear-gradient(120deg, #7b5cc9 0%, #d0528c 52%, #f09a62 100%); }
+        .btn-gmail { background: linear-gradient(120deg, #c9443b 0%, #e2655a 55%, #ee9179 100%); }
+        .nav-toggle { display: none; width: 44px; height: 44px; padding: 10px; background: none; border: 1px solid var(--cpp-border); border-radius: 10px; cursor: pointer; flex-shrink: 0; }
+        .nav-toggle span { display: block; height: 2px; margin: 4px 0; background: var(--cpp-navy); border-radius: 2px; }
+        @media screen and (max-width: 980px) {
+            .navbar { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 5%; }
+            .brand-group { flex: 1; min-width: 0; gap: 10px; }
+            .nav-toggle { display: block; }
+            .navbar .menu, .navbar > .btn-wa-nav { display: none; }
+            .navbar.menu-open .menu { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 14px; order: 3; width: 100%; max-height: calc(100vh - 160px); overflow-y: auto; }
+            .navbar.menu-open > .btn-wa-nav { display: inline-flex; justify-content: center; order: 4; width: 100%; box-sizing: border-box; }
+            .navbar .menu .dropdown .dropdown-menu { display: none; position: static; opacity: 1; visibility: visible; transform: none; pointer-events: auto; min-width: 0; width: 100%; box-sizing: border-box; box-shadow: none; margin-top: 10px; }
+            .navbar .menu .dropdown.open .dropdown-menu { display: block; }
+        }
+        @media screen and (max-width: 600px) {
+            .brand-group .logo img, .brand-group .brand-alex { height: 38px; object-fit: contain; }
+            .brand-group .logo { min-width: 0; }
+            .brand-group .logo img { max-width: 46vw; }
+            .brand-group .brand-alex { max-width: 24vw; padding-left: 10px; }
+            .product-info-column .cta-actions { flex-direction: column; align-items: stretch; }
+            .cta-actions > .btn-wa-product, .cta-actions > .btn-outline-spec { width: 100%; }
+        }
+    
+        /* ===== Revisi 3 ===== */
+        .brand-group .brand-alex { filter: brightness(1.05); }
+        .btn-social { width: 230px; height: 54px; justify-content: flex-start; gap: 0; padding: 5px; box-sizing: border-box; border-radius: 30px; }
+        .btn-social .social-ico { position: relative; flex: 0 0 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #ffffff; border-radius: 50%; overflow: hidden; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); }
+        .btn-social .social-ico img { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; padding: 9px; object-fit: contain; background: #ffffff; }
+        .btn-social .social-label { flex: 1; text-align: left; padding-left: 28px; line-height: 1; letter-spacing: 0.5px; }
+        .btn-instagram { background: linear-gradient(100deg, #5b51c9 0%, #8a3ab9 50%, #c13584 100%); }
+        .btn-gmail { background: linear-gradient(100deg, #b3261e 0%, #d93025 55%, #ea5a47 100%); }
+        .btn-instagram .social-ico { color: #8a3ab9; }
+        .btn-gmail .social-ico { color: #d93025; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="brand-group">
+            <a href="../Homepage/index.html" class="logo" title="Back to Home">
+            <img src="logocpp.png" alt="CV. Cipta Padma Pratama">
+        </a>
+            <img src="logoalexindo_navbar.jpg" alt="Alexindo Group" class="brand-alex" onerror="this.onerror=null;this.src='logoalexindo.png'">
+        </div>
+
+        <ul class="menu">
+            <li><a href="../About%20Us/about_us.html">About Us</a></li>
+            <li class="dropdown">
+                <a href="#" class="active">Products <span class="arrow-down">&#9662;</span></a>
+                <ul class="dropdown-menu">
+                    <li>
+                        <a href="../AlexShield/alexshield.html">
+                            <strong>AlexShield</strong>
+                            <span>Aplikasi Dinding</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../AlexRoof/alexroof.html" class="current-item">
+                            <strong>AlexRoof</strong>
+                            <span>Aplikasi Atap</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../AlexDeck/alexdeck.html">
+                            <strong>AlexDeck</strong>
+                            <span>Aplikasi Atap</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../AlexRoll/alexroll.html">
+                            <strong>AlexRoll</strong>
+                            <span>Aplikasi Plat Talang</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../AlexTruss/alextruss.html">
+                            <strong>AlexTruss</strong>
+                            <span>Rangka Atap Baja Ringan (C75 &amp; Reng)</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+
+        <a href="https://wa.me/6281196208886?text=Halo%20CV.%20Cipta%20Padma%20Pratama,%20saya%20ingin%20konsultasi%20mengenai%20produk%20AlexRoof." target="_blank" class="btn-wa-nav">
+            <img src="whatsapp.png" alt="WhatsApp">
+            <span>Contact Us</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-bar">
+        <div class="container">
+            <a href="../Homepage/index.html">Home</a>
+            <span class="sep">/</span>
+            <a href="../Homepage/index.html#katalog-produk">Products</a>
+            <span class="sep">/</span>
+            <strong>AlexRoof</strong>
+        </div>
+    </div>
+
+    <!-- SECTION 1: PRODUCT SHOWCASE & INTERACTIVE 3D 360 VIEWER -->
+    <section class="product-showcase">
+        <div class="container">
+            <div class="showcase-grid">
+                <!-- Kolom Kiri: Interactive 3D 360° XYZ Model -->
+                <div class="viewer-column reveal-left">
+                    <div class="viewer-stage">
+                        <div class="badge-3d-hint" id="hint-3d">
+                            <span class="dot-live"></span>
+                            <span>360&deg; Interactive &bull; Drag &amp; Scroll</span>
+                        </div>
+
+                        <!-- Switch 3D vs Photo -->
+                        <div class="mode-switch">
+                            <button type="button" class="mode-btn active" id="btn-mode-3d">3D 360&deg;</button>
+                            <button type="button" class="mode-btn" id="btn-mode-photo">Photo</button>
+                        </div>
+
+                        <!-- Canvas Three.js -->
+                        <div id="canvas-3d-container"></div>
+
+                        <!-- Foto Asli Alternatif -->
+                        <div class="photo-view-box" id="photo-view-box">
+                            <img src="alexroof.jpg" alt="AlexRoof - Penutup Atap Baja Bergelombang">
+                        </div>
+
+                        <!-- Tombol Kontrol Cepat 3D -->
+                        <div class="viewer-controls" id="viewer-controls">
+                            <button type="button" class="ctrl-btn active-toggle" id="btn-auto-rotate">Auto Rotate: ON</button>
+                            <div class="ctrl-divider"></div>
+                            <button type="button" class="ctrl-btn" id="btn-front-view">Profil Depan</button>
+                            <div class="ctrl-divider"></div>
+                            <button type="button" class="ctrl-btn" id="btn-reset-view">Reset 3D</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Deskripsi & Spesifikasi Utama -->
+                <div class="product-info-column reveal-right delay-1">
+                    <span class="category-pill">Aplikasi: Atap</span>
+                    <h1>ALEXROOF</h1>
+                    <p class="product-lead">Lembaran baja profil gelombang lengkung (<em>corrugated sheet</em>) berpresisi tinggi yang ideal untuk aplikasi penutup atap bangunan.</p>
+
+                    <div class="quick-metrics">
+                        <div class="metric-box">
+                            <span>Lebar Efektif</span>
+                            <strong>740 &ndash; 760 mm</strong>
+                        </div>
+                        <div class="metric-box">
+                            <span>Jarak Gelombang</span>
+                            <strong>75 mm</strong>
+                        </div>
+                        <div class="metric-box">
+                            <span>Tinggi Profil</span>
+                            <strong>18 mm</strong>
+                        </div>
+                    </div>
+
+                    <ul class="feature-bullets">
+                        <li>Profil gelombang lengkung simetris dengan jarak antar puncak <strong>75 mm</strong> dan tinggi <strong>18 mm</strong> untuk aliran air hujan yang lancar serta distribusi beban merata.</li>
+                        <li>Diproduksi dari bahan baku baja berkualitas berstandar <strong>SNI</strong> yang kuat, tahan karat, ekonomis, dan bebas perawatan rutin.</li>
+                        <li>Panjang lembaran dapat dipesan secara <em>custom</em> sesuai kebutuhan bentang atap proyek Anda.</li>
+                    </ul>
+
+                    <div class="cta-actions">
+                        <a href="https://wa.me/6281196208886?text=Halo%20CV.%20Cipta%20Padma%20Pratama,%20saya%20ingin%20menanyakan%20harga%20dan%20stok%20untuk%20produk%20AlexRoof." target="_blank" class="btn-wa-product">
+                            <img src="whatsapp.png" alt="WhatsApp">
+                            <span>Tanya Harga &amp; Stok</span>
+                        </a>
+                        <a href="#spesifikasi-teknis" class="btn-outline-spec">Lihat Gambar Ukuran &darr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: TECHNICAL DRAWING & SPECIFICATIONS -->
+    <section id="spesifikasi-teknis" class="tech-section">
+        <div class="container">
+            <div class="section-heading reveal-up">
+                <span class="eyebrow-label">Technical Specifications</span>
+                <h2>Dimensi Penampang &amp; Detail Material</h2>
+            </div>
+
+            <!-- Kartu Gambar Teknik Ukuran AlexRoof -->
+            <div class="drawing-card reveal-up delay-1">
+                <div class="drawing-card-header">
+                    <h3>Profile Cross-Section Drawing</h3>
+                    <span>Satuan dalam Milimeter (mm)</span>
+                </div>
+                <div class="drawing-image-wrap">
+                    <img src="ukuran_alexroof.png" alt="Diagram Ukuran Penampang AlexRoof - Lebar 740-760 mm, Pitch 75 mm, Tinggi 18 mm">
+                </div>
+            </div>
+
+            <!-- Tabel Spesifikasi & Standar Prinsipal -->
+            <div class="spec-layout">
+                <div class="spec-table-card reveal-left delay-1">
+                    <h3>Data Teknis AlexRoof</h3>
+                    <table class="spec-table">
+                        <tr>
+                            <th>Nama Produk</th>
+                            <td><strong>AlexRoof</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Aplikasi Utama</th>
+                            <td>Penutup Atap Bangunan</td>
+                        </tr>
+                        <tr>
+                            <th>Mutu Baja</th>
+                            <td><strong>G550</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Lapisan</th>
+                            <td><strong>AZ100</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Ketebalan</th>
+                            <td><strong>0.25 &ndash; 0.50 mm</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Panjang Lembaran</th>
+                            <td>Custom sesuai kebutuhan lapangan proyek</td>
+                        </tr>
+                        <tr>
+                            <th>Standar Bahan Baku</th>
+                            <td>Baja Lapis Aluminium Seng Berstandar <strong>SNI</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Lebar Efektif (Effective Width)</th>
+                            <td><strong>740 &ndash; 760 mm</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Jarak Antar Puncak (Pitch)</th>
+                            <td><strong>75 mm</strong> (10 Gelombang Penuh)</td>
+                        </tr>
+                        <tr>
+                            <th>Tinggi Gelombang (Rib Height)</th>
+                            <td><strong>18 mm</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Bentuk Profil</th>
+                            <td>Gelombang Lengkung Simetris (<em>Corrugated</em>)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="standard-side-card reveal-right delay-2">
+                    <div>
+                        <h3>Principal &amp; Quality Assurance</h3>
+                        <p>Diproduksi menggunakan mesin <em>roll forming</em> berpresisi tinggi dari lini manufaktur <strong>Alexindo Group</strong> dengan kontrol ketebalan yang konsisten.</p>
+
+                        <div class="principal-mini-logos">
+                            <img src="logoalexindo.png" alt="Alexindo Group">
+                            <img src="logocpp.png" alt="CV. Cipta Padma Pratama">
+                        </div>
+                    </div>
+
+                    <div class="custom-order-note">
+                        Tersedia pilihan ketebalan plat sesuai kebutuhan spesifikasi teknis proyek. Hubungi tim sales kami untuk konsultasi ukuran potong.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: EXPLORE OTHER PRODUCTS -->
+    <section class="other-products-section">
+        <div class="container">
+            <div class="section-heading reveal-up">
+                <span class="eyebrow-label">Complete Product Range</span>
+                <h2>Explore Other Product Lines</h2>
+            </div>
+
+            <div class="other-grid">
+                <a href="../AlexDeck/alexdeck.html" class="other-card reveal-up delay-1">
+                    <div>
+                        <span>Aplikasi: Atap</span>
+                        <h4>ALEXDECK</h4>
+                    </div>
+                    <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
+                </a>
+
+                <a href="../AlexShield/alexshield.html" class="other-card reveal-up delay-1">
+                    <div>
+                        <span>Aplikasi: Dinding</span>
+                        <h4>ALEXSHIELD</h4>
+                    </div>
+                    <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
+                </a>
+
+                <a href="../AlexRoll/alexroll.html" class="other-card reveal-up delay-2">
+                    <div>
+                        <span>Aplikasi: Plat Talang</span>
+                        <h4>ALEXROLL</h4>
+                    </div>
+                    <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
+                </a>
+
+                <a href="../AlexTruss/alextruss.html" class="other-card reveal-up delay-3">
+                    <div>
+                        <span>Aplikasi: Rangka Atap Baja Ringan (C75 &amp; Reng)</span>
+                        <h4>ALEXTRUSS</h4>
+                    </div>
+                    <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="logocpp.png" alt="CV. Cipta Padma Pratama">
+                    <p>All In One Solution For Building Material &amp; Application. Distributor resmi produk baja ringan dan atap berstandar SNI skala nasional.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="../Homepage/index.html">Home</a></li>
+                        <li><a href="../About%20Us/about_us.html">About Us</a></li>
+                        <li><a href="https://wa.me/6281196208886" target="_blank">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Our Products</h4>
+                    <ul>
+                        <li><a href="../AlexShield/alexshield.html">AlexShield</a></li>
+                        <li><a href="../AlexRoof/alexroof.html">AlexRoof</a></li>
+                        <li><a href="../AlexDeck/alexdeck.html">AlexDeck</a></li>
+                        <li><a href="../AlexRoll/alexroll.html">AlexRoll</a></li>
+                        <li><a href="../AlexTruss/alextruss.html">AlexTruss</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col contact-col">
+                    <h4>Contact &amp; Office</h4>
+                    <ul>
+                        <li>Jl. Kalimantan 9 Blok F3 No. 12, BSD, Tangerang Selatan</li>
+                        <li>Telp / WA: 0811-9620-8886</li>
+                        <li>Email: ciptapadmapratama@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2025 - 2026 CV. Cipta Padma Pratama. All Rights Reserved.</span>
+                <span>Authorized Distributor of Alexindo Group</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- THREE.JS ENGINE UNTUK MODEL 3D 360° ALEXROOF -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+        const container = document.getElementById('canvas-3d-container');
+
+        // 1. Setup Scene, Camera & Renderer
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(
+            38,
+            container.clientWidth / container.clientHeight,
+            0.1,
+            100
+        );
+        camera.position.set(3.4, 2.3, 4.5);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        container.appendChild(renderer.domElement);
+
+        // Environment refleksi metalik baja Galvalume
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+
+        const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.4);
+        dirLight1.position.set(5, 8, 6);
+        scene.add(dirLight1);
+
+        const dirLight2 = new THREE.DirectionalLight(0xdbeeff, 0.8);
+        dirLight2.position.set(-6, -4, -5);
+        scene.add(dirLight2);
+
+        // 2. Bangun Geometri Penampang AlexRoof Sesuai Ukuran Asli (ukuran_alexroof.png)
+        // Gelombang sinus: pitch = 75 mm, tinggi = 18 mm, lebar total ~ 795 mm (efektif 750 mm / 740-760 mm)
+        function createAlexRoofMesh() {
+            const scale = 0.0056; // Skala proporsional di stage 3D
+            const pitch = 75;     // 75 mm antar puncak
+            const height = 18;    // 18 mm tinggi gelombang
+            const amplitude = height / 2;
+            const thickness = 2.6 * scale;
+
+            // Total lebar profil ~ 795 mm (10 pitch penuh = 750 mm + tepi kiri & kanan)
+            const totalWidthMM = 795;
+            const halfWidthMM = totalWidthMM / 2;
+            const segments = 260;
+
+            const topPoints = [];
+            for (let i = 0; i <= segments; i++) {
+                const xMM = -halfWidthMM + (i / segments) * totalWidthMM;
+                // Puncak gelombang di kelipatan 75 mm (xMM = -375, -300, ..., 0, ..., +375)
+                const yMM = amplitude * Math.cos((2 * Math.PI * xMM) / pitch);
+                topPoints.push([xMM * scale, yMM * scale]);
+            }
+
+            const shape = new THREE.Shape();
+            shape.moveTo(topPoints[0][0], topPoints[0][1]);
+            for (let i = 1; i < topPoints.length; i++) {
+                shape.lineTo(topPoints[i][0], topPoints[i][1]);
+            }
+            for (let i = topPoints.length - 1; i >= 0; i--) {
+                shape.lineTo(topPoints[i][0], topPoints[i][1] - thickness);
+            }
+            shape.closePath();
+
+            const lengthZ = 3.8;
+            const extrudeSettings = {
+                steps: 1,
+                depth: lengthZ,
+                bevelEnabled: false
+            };
+
+            const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+            geometry.translate(0, 0, -lengthZ / 2);
+            geometry.computeVertexNormals();
+
+            const steelMaterial = new THREE.MeshStandardMaterial({
+                color: 0xd8dee6,
+                metalness: 0.82,
+                roughness: 0.25,
+                side: THREE.DoubleSide
+            });
+
+            return new THREE.Mesh(geometry, steelMaterial);
+        }
+
+        const alexRoofGroup = new THREE.Group();
+        alexRoofGroup.add(createAlexRoofMesh());
+        scene.add(alexRoofGroup);
+
+        // 3. OrbitControls (Putar bebas 360 derajat X, Y, Z + Zoom)
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.enablePan = true;
+        controls.minDistance = 2.2;
+        controls.maxDistance = 9.5;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 1.6;
+
+        const btnAutoRotate = document.getElementById('btn-auto-rotate');
+        controls.addEventListener('start', () => {
+            controls.autoRotate = false;
+            btnAutoRotate.textContent = 'Auto Rotate: OFF';
+            btnAutoRotate.classList.remove('active-toggle');
+        });
+
+        btnAutoRotate.addEventListener('click', () => {
+            controls.autoRotate = !controls.autoRotate;
+            if (controls.autoRotate) {
+                btnAutoRotate.textContent = 'Auto Rotate: ON';
+                btnAutoRotate.classList.add('active-toggle');
+            } else {
+                btnAutoRotate.textContent = 'Auto Rotate: OFF';
+                btnAutoRotate.classList.remove('active-toggle');
+            }
+        });
+
+        document.getElementById('btn-front-view').addEventListener('click', () => {
+            controls.autoRotate = false;
+            btnAutoRotate.textContent = 'Auto Rotate: OFF';
+            btnAutoRotate.classList.remove('active-toggle');
+            camera.position.set(0, 0.35, 5.2);
+            controls.target.set(0, 0, 0);
+            controls.update();
+        });
+
+        document.getElementById('btn-reset-view').addEventListener('click', () => {
+            camera.position.set(3.4, 2.3, 4.5);
+            controls.target.set(0, 0, 0);
+            controls.autoRotate = true;
+            btnAutoRotate.textContent = 'Auto Rotate: ON';
+            btnAutoRotate.classList.add('active-toggle');
+            controls.update();
+        });
+
+        const btnMode3D = document.getElementById('btn-mode-3d');
+        const btnModePhoto = document.getElementById('btn-mode-photo');
+        const photoBox = document.getElementById('photo-view-box');
+        const viewerControls = document.getElementById('viewer-controls');
+        const hint3D = document.getElementById('hint-3d');
+
+        btnMode3D.addEventListener('click', () => {
+            btnMode3D.classList.add('active');
+            btnModePhoto.classList.remove('active');
+            container.style.display = 'block';
+            viewerControls.style.display = 'flex';
+            hint3D.style.display = 'inline-flex';
+            photoBox.classList.remove('active');
+        });
+
+        btnModePhoto.addEventListener('click', () => {
+            btnModePhoto.classList.add('active');
+            btnMode3D.classList.remove('active');
+            container.style.display = 'none';
+            viewerControls.style.display = 'none';
+            hint3D.style.display = 'none';
+            photoBox.classList.add('active');
+        });
+
+        window.addEventListener('resize', () => {
+            if (container.clientWidth > 0 && container.clientHeight > 0) {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            }
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+
+    <!-- SCRIPT SCROLL REVEAL HALUS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const animatedElements = document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right");
+
+            const observer = new IntersectionObserver(
+                (entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                },
+                {
+                    threshold: 0.14,
+                    rootMargin: "0px 0px -30px 0px"
+                }
+            );
+
+            animatedElements.forEach((el) => observer.observe(el));
+        });
+    </script>
+
+<script>
+        document.querySelectorAll('.dropdown > a').forEach(function (a) {
+            a.addEventListener('click', function (e) { e.preventDefault(); a.parentNode.classList.toggle('open'); });
+        });
+        document.addEventListener('click', function (e) {
+            document.querySelectorAll('.dropdown.open').forEach(function (d) { if (!d.contains(e.target)) d.classList.remove('open'); });
+        });
+        document.querySelectorAll('.product-card').forEach(function (c) {
+            c.addEventListener('click', function (e) { var l = c.querySelector('a'); if (l && !e.target.closest('a')) location.href = l.href; });
+        });
+    </script>
+<script>
+        (function () {
+            var nav = document.querySelector('.navbar'), btn = nav.querySelector('.nav-toggle');
+            btn.addEventListener('click', function () {
+                btn.setAttribute('aria-expanded', nav.classList.toggle('menu-open'));
+                nav.querySelectorAll('.dropdown.open').forEach(function (d) { d.classList.remove('open'); });
+            });
+        })();
+    </script>
+</body>
+</html>
