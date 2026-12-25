@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - CV. Cipta Padma Pratama</title>
+    <title>Tentang Kami - CV. Cipta Padma Pratama</title>
     <style>
         /* ================= PALET WARNA & VARIABEL CPP ================= */
         :root {
@@ -985,6 +985,49 @@
         /* ===== Revisi 5: responsif ===== */
         .navbar .menu > li > a, .btn-wa-nav { white-space: nowrap; }
         img { max-width: 100%; }
+    
+        /* ===== Revisi 6 ===== */
+        .other-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+        .navbar .dropdown-menu strong { text-transform: uppercase; }
+        .hero-eyebrow { text-transform: none; }
+        .member-of { display: flex; flex-direction: column; align-items: flex-start; border-left: 1px solid var(--cpp-border); padding-left: 14px; min-width: 0; }
+        .member-of small { font-size: 10px; letter-spacing: 1px; color: #6b7280; line-height: 1.2; }
+        .brand-group .member-of .brand-alex { border-left: 0; padding-left: 0; height: 42px; max-width: 100%; }
+        .product-cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        .product-cards-grid > .product-card { width: auto; max-width: none; }
+        @media screen and (max-width: 900px) { .product-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media screen and (max-width: 600px) {
+            .product-cards-grid { grid-template-columns: 1fr; }
+            .member-of { padding-left: 8px; }
+            .member-of small { font-size: 8px; }
+            .brand-group .member-of .brand-alex { height: 28px; max-width: 24vw; }
+        }
+    
+        /* ===== Revisi 7: member of sebaris, tanpa garis ===== */
+        .brand-group { flex-wrap: nowrap; }
+        .brand-group .member-of { flex-direction: row; align-items: center; gap: 8px; border-left: 0; padding-left: 0; white-space: nowrap; }
+        .member-of small { font-size: 11px; letter-spacing: 0.3px; }
+        @media screen and (max-width: 600px) {
+            .brand-group { gap: 8px; }
+            .brand-group .logo img { max-width: 40vw; }
+            .brand-group .member-of { gap: 4px; }
+            .member-of small { font-size: 8px; letter-spacing: 0; }
+            .brand-group .member-of .brand-alex { max-width: 21vw; height: 28px; }
+        }
+        @media screen and (max-width: 359px) {
+            .brand-group { gap: 5px; }
+            .brand-group .logo img { max-width: 37vw; }
+            .member-of small { font-size: 7px; }
+            .brand-group .member-of .brand-alex { max-width: 20vw; }
+        }
+    
+        /* ===== Revisi 8 ===== */
+        @media screen and (max-width: 600px) { .brand-group .logo img { height: 44px; max-width: 64vw; } }
+        @media screen and (max-width: 359px) { .brand-group .logo img { max-width: 66vw; } }
+        .hero-eyebrow.hero-member { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; text-transform: none; }
+        .hero-member .hero-member-logo { display: inline-flex; background: #ffffff; border-radius: 8px; padding: 6px 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
+        .hero-member .hero-member-logo img { display: block; height: 30px; width: auto; max-width: 56vw; object-fit: contain; filter: brightness(1.05); }
+        @media screen and (max-width: 600px) { .hero-member .hero-member-logo img { height: 24px; } }
     </style>
 </head>
 <body>
@@ -992,16 +1035,15 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <div class="brand-group">
-            <a href="../Homepage/index.html" class="logo" title="Back to Home">
+            <a href="../Homepage/index.html" class="logo" title="Kembali ke Beranda">
             <img src="logocpp.png" alt="CV. Cipta Padma Pratama">
         </a>
-            <img src="logoalexindo_navbar.jpg" alt="Alexindo Group" class="brand-alex" onerror="this.onerror=null;this.src='logoalexindo.png'">
         </div>
 
         <ul class="menu">
-            <li><a href="../About%20Us/about_us.html" class="active">About Us</a></li>
+            <li><a href="../About%20Us/about_us.html" class="active">Tentang Kami</a></li>
             <li class="dropdown">
-                <a href="#">Products <span class="arrow-down">&#9662;</span></a>
+                <a href="#">Produk <span class="arrow-down">&#9662;</span></a>
                 <ul class="dropdown-menu">
                     <li>
                         <a href="../AlexShield/alexshield.html">
@@ -1030,7 +1072,13 @@
                     <li>
                         <a href="../AlexTruss/alextruss.html">
                             <strong>AlexTruss</strong>
-                            <span>Rangka Atap Baja Ringan (C75 &amp; Reng)</span>
+                            <span>Rangka Atap Baja Ringan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../AlexReng/alexreng.html">
+                            <strong>AlexReng</strong>
+                            <span>Reng Atap Baja Ringan</span>
                         </a>
                     </li>
                 </ul>
@@ -1039,7 +1087,7 @@
 
         <a href="https://wa.me/6281196208886" target="_blank" class="btn-wa-nav">
             <img src="whatsapp.png" alt="WhatsApp">
-            <span>Contact Us</span>
+            <span>Hubungi Kami</span>
         </a>
         <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
@@ -1054,8 +1102,8 @@
         <div class="hero-overlay"></div>
 
         <div class="page-hero-content">
-            <span class="eyebrow-light">Company Profile</span>
-            <h1>About CV. Cipta Padma Pratama</h1>
+            <span class="eyebrow-light">Profil Perusahaan</span>
+            <h1>Tentang CV. Cipta Padma Pratama</h1>
             <p>Distributor resmi material baja ringan dan penutup atap dari lini Alexindo Group untuk kebutuhan proyek konstruksi skala nasional.</p>
         </div>
     </header>
@@ -1071,9 +1119,9 @@
                 </div>
 
                 <div class="overview-text reveal-right delay-1">
-                    <span class="eyebrow-label">Who We Are</span>
-                    <h2>Dedicated to Reliable Construction Material Supply</h2>
-                    <p>Berdiri sejak tahun 2025, <strong>CV. Cipta Padma Pratama</strong> beroperasi sebagai distributor resmi material baja ringan dan penutup atap dari <strong class="nowrap-brand">Alexindo Group</strong>.</p>
+                    <span class="eyebrow-label">Siapa Kami</span>
+                    <h2>Berdedikasi Menyediakan Material Konstruksi yang Andal</h2>
+                    <p> <strong>CV. Cipta Padma Pratama</strong> beroperasi sebagai distributor resmi material baja ringan dan penutup atap dari <strong class="nowrap-brand">Alexindo Group</strong>.</p>
                     <p>Berbasis di BSD, Tangerang Selatan, kami melayani pengadaan material bagi kontraktor, pengembang properti, maupun proyek komersial dan industri di berbagai wilayah Indonesia.</p>
                     <p>Dengan dukungan tim yang berpengalaman serta sistem manajemen stok yang terencana, kami memastikan setiap pesanan tiba sesuai spesifikasi teknis dan jadwal pelaksanaan proyek Anda.</p>
                 </div>
@@ -1085,19 +1133,19 @@
     <section class="vision-mission-section">
         <div class="container">
             <div class="section-heading reveal-up">
-                <span class="eyebrow-label">Our Direction</span>
+                <span class="eyebrow-label">Arah Kami</span>
             </div>
 
             <div class="vm-grid">
                 <!-- Kotak Vision -->
                 <div class="vm-card reveal-up delay-1">
-                    <h3>Vision</h3>
+                    <h3>Visi</h3>
                     <p>Menjadi distributor material bangunan berbahan dasar baja ringan dan penutup atap terbaik yang diakui atas ketepatan spesifikasi, keandalan pasokan, serta standar pelayanan profesional dalam memenuhi kebutuhan konstruksi skala nasional.</p>
                 </div>
 
                 <!-- Kotak Mission -->
                 <div class="vm-card reveal-up delay-2">
-                    <h3>Mission</h3>
+                    <h3>Misi</h3>
                     <ul class="mission-list">
                         <li>Menyediakan material baja ringan dan atap metal berstandar SNI dengan presisi ukuran serta ketebalan yang terjamin.</li>
                         <li>Menjaga ketersediaan stok secara berkelanjutan guna mendukung kelancaran jadwal pembangunan mitra proyek.</li>
@@ -1113,9 +1161,9 @@
         <div class="container">
             <div class="standards-row">
                 <div class="standards-text reveal-left">
-                    <span class="eyebrow-label">Authorized Product Lines &amp; Quality</span>
+                    <span class="eyebrow-label">Lini Produk Resmi dan Mutu</span>
                     <h2>Keunggulan Produk Kami</h2>
-                    <p>Seluruh material yang kami distribusikan diproduksi menggunakan teknologi <em>roll forming</em> berpresisi tinggi dan didukung armada pengiriman terpadu langsung dari lini manufaktur <strong class="nowrap-brand">Alexindo Group</strong>:</p>
+                    <p>Seluruh material yang kami distribusikan diproduksi menggunakan teknologi <em>pembentukan rol</em> berpresisi tinggi dan didukung armada pengiriman terpadu langsung dari lini manufaktur <strong class="nowrap-brand">Alexindo Group</strong>:</p>
 
                     <ul class="advantage-list">
                         <li>Bahan baku berkualitas dan berstandar <strong>SNI</strong>, sehingga menghasilkan produk yang kuat dan tahan lama.</li>
@@ -1127,7 +1175,7 @@
                     <div class="principal-box">
                         <img src="logoalexindo.png" alt="Alexindo Group">
                         <div class="principal-box-info">
-                            <strong>Authorized Distributor Partner</strong>
+                            <strong>Mitra Distributor Resmi</strong>
                             <span>Jaminan keaslian produk langsung dari lini manufaktur Alexindo Group.</span>
                         </div>
                     </div>
@@ -1137,7 +1185,7 @@
                 <div class="standards-gallery">
                     <div class="gallery-col-main reveal-up delay-1">
                         <div class="photo-frame">
-                            <img src="Foto8.jpg" alt="Armada Pengiriman Coil Baja CV. Cipta Padma Pratama">
+                            <img src="Foto8.jpg" alt="Armada Pengiriman Gulungan Baja CV. Cipta Padma Pratama">
                         </div>
                     </div>
                     <div class="gallery-col-side reveal-up delay-3">
@@ -1162,7 +1210,7 @@
         <div class="container">
             <div class="cta-banner reveal-up">
                 <div>
-                    <h3>Ready to Discuss Your Project Needs?</h3>
+                    <h3>Siap Mendiskusikan Kebutuhan Proyek Anda?</h3>
                     <p>Hubungi tim kami untuk konsultasi spesifikasi material dan penawaran harga terbaik sesuai volume kebutuhan proyek Anda.</p>
                 </div>
                 <div class="social-stack">
@@ -1185,31 +1233,32 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <img src="logocpp.png" alt="CV. Cipta Padma Pratama">
-                    <p>All In One Solution For Building Material &amp; Application. Distributor resmi produk baja ringan dan atap berstandar SNI skala nasional.</p>
+                    <p>Solusi Terpadu untuk Material dan Aplikasi Bangunan. Distributor resmi produk baja ringan dan atap berstandar SNI skala nasional.</p>
                 </div>
 
                 <div class="footer-col">
-                    <h4>Navigation</h4>
+                    <h4>Navigasi</h4>
                     <ul>
-                        <li><a href="../Homepage/index.html">Home</a></li>
-                        <li><a href="../About%20Us/about_us.html">About Us</a></li>
-                        <li><a href="https://wa.me/6281196208886" target="_blank">Contact Us</a></li>
+                        <li><a href="../Homepage/index.html">Beranda</a></li>
+                        <li><a href="../About%20Us/about_us.html">Tentang Kami</a></li>
+                        <li><a href="https://wa.me/6281196208886" target="_blank">Hubungi Kami</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
-                    <h4>Our Products</h4>
+                    <h4>Produk Kami</h4>
                     <ul>
                         <li><a href="../AlexShield/alexshield.html">AlexShield</a></li>
                         <li><a href="../AlexRoof/alexroof.html">AlexRoof</a></li>
                         <li><a href="../AlexDeck/alexdeck.html">AlexDeck</a></li>
                         <li><a href="../AlexRoll/alexroll.html">AlexRoll</a></li>
                         <li><a href="../AlexTruss/alextruss.html">AlexTruss</a></li>
+                        <li><a href="../AlexReng/alexreng.html">AlexReng</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col contact-col">
-                    <h4>Contact &amp; Office</h4>
+                    <h4>Kontak dan Kantor</h4>
                     <ul>
                         <li>Jl. Kalimantan 9 Blok F3 No. 12, BSD, Tangerang Selatan</li>
                         <li>Telp / WA: 0811-9620-8886</li>
@@ -1219,8 +1268,8 @@
             </div>
 
             <div class="footer-bottom">
-                <span>&copy; 2025 - 2026 CV. Cipta Padma Pratama. All Rights Reserved.</span>
-                <span>Authorized Distributor of Alexindo Group</span>
+                <span>&copy; CV. Cipta Padma Pratama. Hak cipta dilindungi.</span>
+                <span>Bagian dari Alexindo Group</span>
             </div>
         </div>
     </footer>
