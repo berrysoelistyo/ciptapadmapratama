@@ -1025,6 +1025,51 @@
         /* ===== Revisi 5: responsif ===== */
         .navbar .menu > li > a, .btn-wa-nav { white-space: nowrap; }
         img { max-width: 100%; }
+    
+        /* ===== Revisi 6 ===== */
+        .viewer-controls { width: max-content; max-width: calc(100% - 20px); box-sizing: border-box; padding-left: 6px; padding-right: 6px; gap: 4px; }
+        .viewer-controls .ctrl-btn { padding-left: 8px; padding-right: 8px; font-size: 11.5px; white-space: nowrap; }
+        .other-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+        .navbar .dropdown-menu strong { text-transform: uppercase; }
+        .hero-eyebrow { text-transform: none; }
+        .member-of { display: flex; flex-direction: column; align-items: flex-start; border-left: 1px solid var(--cpp-border); padding-left: 14px; min-width: 0; }
+        .member-of small { font-size: 10px; letter-spacing: 1px; color: #6b7280; line-height: 1.2; }
+        .brand-group .member-of .brand-alex { border-left: 0; padding-left: 0; height: 42px; max-width: 100%; }
+        .product-cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        .product-cards-grid > .product-card { width: auto; max-width: none; }
+        @media screen and (max-width: 900px) { .product-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media screen and (max-width: 600px) {
+            .product-cards-grid { grid-template-columns: 1fr; }
+            .member-of { padding-left: 8px; }
+            .member-of small { font-size: 8px; }
+            .brand-group .member-of .brand-alex { height: 28px; max-width: 24vw; }
+        }
+    
+        /* ===== Revisi 7: member of sebaris, tanpa garis ===== */
+        .brand-group { flex-wrap: nowrap; }
+        .brand-group .member-of { flex-direction: row; align-items: center; gap: 8px; border-left: 0; padding-left: 0; white-space: nowrap; }
+        .member-of small { font-size: 11px; letter-spacing: 0.3px; }
+        @media screen and (max-width: 600px) {
+            .brand-group { gap: 8px; }
+            .brand-group .logo img { max-width: 40vw; }
+            .brand-group .member-of { gap: 4px; }
+            .member-of small { font-size: 8px; letter-spacing: 0; }
+            .brand-group .member-of .brand-alex { max-width: 21vw; height: 28px; }
+        }
+        @media screen and (max-width: 359px) {
+            .brand-group { gap: 5px; }
+            .brand-group .logo img { max-width: 37vw; }
+            .member-of small { font-size: 7px; }
+            .brand-group .member-of .brand-alex { max-width: 20vw; }
+        }
+    
+        /* ===== Revisi 8 ===== */
+        @media screen and (max-width: 600px) { .brand-group .logo img { height: 44px; max-width: 64vw; } }
+        @media screen and (max-width: 359px) { .brand-group .logo img { max-width: 66vw; } }
+        .hero-eyebrow.hero-member { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; text-transform: none; }
+        .hero-member .hero-member-logo { display: inline-flex; background: #ffffff; border-radius: 8px; padding: 6px 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
+        .hero-member .hero-member-logo img { display: block; height: 30px; width: auto; max-width: 56vw; object-fit: contain; filter: brightness(1.05); }
+        @media screen and (max-width: 600px) { .hero-member .hero-member-logo img { height: 24px; } }
     </style>
 </head>
 <body>
@@ -1032,16 +1077,15 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <div class="brand-group">
-            <a href="../Homepage/index.html" class="logo" title="Back to Home">
+            <a href="../Homepage/index.html" class="logo" title="Kembali ke Beranda">
             <img src="logocpp.png" alt="CV. Cipta Padma Pratama">
         </a>
-            <img src="logoalexindo_navbar.jpg" alt="Alexindo Group" class="brand-alex" onerror="this.onerror=null;this.src='logoalexindo.png'">
         </div>
 
         <ul class="menu">
-            <li><a href="../About%20Us/about_us.html">About Us</a></li>
+            <li><a href="../About%20Us/about_us.html">Tentang Kami</a></li>
             <li class="dropdown">
-                <a href="#" class="active">Products <span class="arrow-down">&#9662;</span></a>
+                <a href="#" class="active">Produk <span class="arrow-down">&#9662;</span></a>
                 <ul class="dropdown-menu">
                     <li>
                         <a href="../AlexShield/alexshield.html">
@@ -1070,7 +1114,13 @@
                     <li>
                         <a href="../AlexTruss/alextruss.html">
                             <strong>AlexTruss</strong>
-                            <span>Rangka Atap Baja Ringan (C75 &amp; Reng)</span>
+                            <span>Rangka Atap Baja Ringan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../AlexReng/alexreng.html">
+                            <strong>AlexReng</strong>
+                            <span>Reng Atap Baja Ringan</span>
                         </a>
                     </li>
                 </ul>
@@ -1079,7 +1129,7 @@
 
         <a href="https://wa.me/6281196208886?text=Halo%20CV.%20Cipta%20Padma%20Pratama,%20saya%20ingin%20konsultasi%20mengenai%20produk%20AlexDeck." target="_blank" class="btn-wa-nav">
             <img src="whatsapp.png" alt="WhatsApp">
-            <span>Contact Us</span>
+            <span>Hubungi Kami</span>
         </a>
         <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
@@ -1087,9 +1137,9 @@
     <!-- BREADCRUMB -->
     <div class="breadcrumb-bar">
         <div class="container">
-            <a href="../Homepage/index.html">Home</a>
+            <a href="../Homepage/index.html">Beranda</a>
             <span class="sep">/</span>
-            <a href="../Homepage/index.html#katalog-produk">Products</a>
+            <a href="../Homepage/index.html#katalog-produk">Produk</a>
             <span class="sep">/</span>
             <strong>AlexDeck</strong>
         </div>
@@ -1104,13 +1154,13 @@
                     <div class="viewer-stage">
                         <div class="badge-3d-hint" id="hint-3d">
                             <span class="dot-live"></span>
-                            <span>360&deg; Interactive &bull; Drag &amp; Scroll</span>
+                            <span>360&deg; Interaktif &bull; Geser &amp; Perbesar</span>
                         </div>
 
                         <!-- Switch 3D vs Photo -->
                         <div class="mode-switch">
                             <button type="button" class="mode-btn active" id="btn-mode-3d">3D 360&deg;</button>
-                            <button type="button" class="mode-btn" id="btn-mode-photo">Photo</button>
+                            <button type="button" class="mode-btn" id="btn-mode-photo">Foto</button>
                         </div>
 
                         <!-- Canvas Three.js -->
@@ -1123,11 +1173,11 @@
 
                         <!-- Tombol Kontrol Cepat 3D -->
                         <div class="viewer-controls" id="viewer-controls">
-                            <button type="button" class="ctrl-btn active-toggle" id="btn-auto-rotate">Auto Rotate: ON</button>
+                            <button type="button" class="ctrl-btn active-toggle" id="btn-auto-rotate">Putar Otomatis: Aktif</button>
                             <div class="ctrl-divider"></div>
                             <button type="button" class="ctrl-btn" id="btn-front-view">Profil Depan</button>
                             <div class="ctrl-divider"></div>
-                            <button type="button" class="ctrl-btn" id="btn-reset-view">Reset 3D</button>
+                            <button type="button" class="ctrl-btn" id="btn-reset-view">Atur Ulang 3D</button>
                         </div>
                     </div>
                 </div>
@@ -1136,7 +1186,7 @@
                 <div class="product-info-column reveal-right delay-1">
                     <span class="category-pill">Aplikasi: Atap</span>
                     <h1>ALEXDECK</h1>
-                    <p class="product-lead">Lembaran baja profil trapesium dengan rusuk tinggi 47 mm dan motif emboss pada sisi gelombang, tersedia dengan panjang custom sesuai kebutuhan proyek.</p>
+                    <p class="product-lead">Lembaran baja profil trapesium dengan rusuk tinggi 47 mm dan motif emboss pada sisi gelombang, tersedia dengan panjang sesuai pesanan mengikuti kebutuhan proyek.</p>
 
                     <div class="quick-metrics">
                         <div class="metric-box">
@@ -1155,8 +1205,8 @@
 
                     <ul class="feature-bullets">
                         <li>Profil trapesium dengan rusuk pengaku pada puncak dan lembah gelombang.</li>
-                        <li>Motif <em>emboss</em> pada sisi miring gelombang.</li>
-                        <li>Panjang lembaran <em>custom</em> sesuai kebutuhan proyek Anda.</li>
+                        <li>Motif <em>embos</em> pada sisi miring gelombang.</li>
+                        <li>Panjang lembaran <em>sesuai pesanan</em> sesuai kebutuhan proyek Anda.</li>
                     </ul>
 
                     <div class="cta-actions">
@@ -1175,14 +1225,14 @@
     <section id="spesifikasi-teknis" class="tech-section">
         <div class="container">
             <div class="section-heading reveal-up">
-                <span class="eyebrow-label">Technical Specifications</span>
+                <span class="eyebrow-label">Spesifikasi Teknis</span>
                 <h2>Dimensi Penampang &amp; Detail Material</h2>
             </div>
 
             <!-- Kartu Gambar Teknik Ukuran AlexDeck -->
             <div class="drawing-card reveal-up delay-1">
                 <div class="drawing-card-header">
-                    <h3>Profile Cross-Section Drawing</h3>
+                    <h3>Gambar Penampang Profil</h3>
                     <span>Satuan dalam Milimeter (mm)</span>
                 </div>
                 <div class="drawing-image-wrap">
@@ -1217,7 +1267,7 @@
                         </tr>
                         <tr>
                             <th>Panjang Lembaran</th>
-                            <td>Custom</td>
+                            <td>Sesuai pesanan</td>
                         </tr>
                         <tr>
                             <th>Standar Bahan Baku</th>
@@ -1244,8 +1294,8 @@
 
                 <div class="standard-side-card reveal-right delay-2">
                     <div>
-                        <h3>Principal &amp; Quality Assurance</h3>
-                        <p>Diproduksi menggunakan mesin <em>roll forming</em> berpresisi tinggi dari lini manufaktur <strong>Alexindo Group</strong> dengan kontrol ketebalan yang konsisten.</p>
+                        <h3>Prinsipal dan Jaminan Mutu</h3>
+                        <p>Diproduksi menggunakan mesin <em>pembentukan rol</em> berpresisi tinggi dari lini manufaktur <strong>Alexindo Group</strong> dengan kontrol ketebalan yang konsisten.</p>
 
                         <div class="principal-mini-logos">
                             <img src="logoalexindo.png" alt="Alexindo Group">
@@ -1265,8 +1315,8 @@
     <section class="other-products-section">
         <div class="container">
             <div class="section-heading reveal-up">
-                <span class="eyebrow-label">Complete Product Range</span>
-                <h2>Explore Other Product Lines</h2>
+                <span class="eyebrow-label">Rangkaian Produk Lengkap</span>
+                <h2>Jelajahi Produk Lainnya</h2>
             </div>
 
             <div class="other-grid">
@@ -1286,14 +1336,6 @@
                     <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
                 </a>
 
-                <a href="../AlexDeck/alexdeck.html" class="other-card reveal-up delay-2">
-                    <div>
-                        <span>Aplikasi: Atap</span>
-                        <h4>ALEXDECK</h4>
-                    </div>
-                    <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
-                </a>
-
                 <a href="../AlexRoll/alexroll.html" class="other-card reveal-up delay-2">
                     <div>
                         <span>Aplikasi: Plat Talang</span>
@@ -1304,11 +1346,21 @@
 
                 <a href="../AlexTruss/alextruss.html" class="other-card reveal-up delay-3">
                     <div>
-                        <span>Aplikasi: Rangka Atap Baja Ringan (C75 &amp; Reng)</span>
+                        <span>Aplikasi: Rangka Atap</span>
                         <h4>ALEXTRUSS</h4>
                     </div>
                     <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
                 </a>
+
+                <a href="../AlexReng/alexreng.html" class="other-card reveal-up delay-3">
+                    <div>
+                        <span>Aplikasi: Rangka Atap</span>
+                        <h4>ALEXRENG</h4>
+                    </div>
+                    <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
+                </a>
+
+                
             </div>
         </div>
     </section>
@@ -1319,31 +1371,32 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <img src="logocpp.png" alt="CV. Cipta Padma Pratama">
-                    <p>All In One Solution For Building Material &amp; Application. Distributor resmi produk baja ringan dan atap berstandar SNI skala nasional.</p>
+                    <p>Solusi Terpadu untuk Material dan Aplikasi Bangunan. Distributor resmi produk baja ringan dan atap berstandar SNI skala nasional.</p>
                 </div>
 
                 <div class="footer-col">
-                    <h4>Navigation</h4>
+                    <h4>Navigasi</h4>
                     <ul>
-                        <li><a href="../Homepage/index.html">Home</a></li>
-                        <li><a href="../About%20Us/about_us.html">About Us</a></li>
-                        <li><a href="https://wa.me/6281196208886" target="_blank">Contact Us</a></li>
+                        <li><a href="../Homepage/index.html">Beranda</a></li>
+                        <li><a href="../About%20Us/about_us.html">Tentang Kami</a></li>
+                        <li><a href="https://wa.me/6281196208886" target="_blank">Hubungi Kami</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
-                    <h4>Our Products</h4>
+                    <h4>Produk Kami</h4>
                     <ul>
                         <li><a href="../AlexShield/alexshield.html">AlexShield</a></li>
                         <li><a href="../AlexRoof/alexroof.html">AlexRoof</a></li>
                         <li><a href="../AlexDeck/alexdeck.html">AlexDeck</a></li>
                         <li><a href="../AlexRoll/alexroll.html">AlexRoll</a></li>
                         <li><a href="../AlexTruss/alextruss.html">AlexTruss</a></li>
+                        <li><a href="../AlexReng/alexreng.html">AlexReng</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col contact-col">
-                    <h4>Contact &amp; Office</h4>
+                    <h4>Kontak dan Kantor</h4>
                     <ul>
                         <li>Jl. Kalimantan 9 Blok F3 No. 12, BSD, Tangerang Selatan</li>
                         <li>Telp / WA: 0811-9620-8886</li>
@@ -1353,8 +1406,8 @@
             </div>
 
             <div class="footer-bottom">
-                <span>&copy; 2025 - 2026 CV. Cipta Padma Pratama. All Rights Reserved.</span>
-                <span>Authorized Distributor of Alexindo Group</span>
+                <span>&copy; CV. Cipta Padma Pratama. Hak cipta dilindungi.</span>
+                <span>Bagian dari Alexindo Group</span>
             </div>
         </div>
     </footer>
@@ -1449,24 +1502,24 @@
         const btnAutoRotate = document.getElementById('btn-auto-rotate');
         controls.addEventListener('start', () => {
             controls.autoRotate = false;
-            btnAutoRotate.textContent = 'Auto Rotate: OFF';
+            btnAutoRotate.textContent = 'Putar Otomatis: Mati';
             btnAutoRotate.classList.remove('active-toggle');
         });
 
         btnAutoRotate.addEventListener('click', () => {
             controls.autoRotate = !controls.autoRotate;
             if (controls.autoRotate) {
-                btnAutoRotate.textContent = 'Auto Rotate: ON';
+                btnAutoRotate.textContent = 'Putar Otomatis: Aktif';
                 btnAutoRotate.classList.add('active-toggle');
             } else {
-                btnAutoRotate.textContent = 'Auto Rotate: OFF';
+                btnAutoRotate.textContent = 'Putar Otomatis: Mati';
                 btnAutoRotate.classList.remove('active-toggle');
             }
         });
 
         document.getElementById('btn-front-view').addEventListener('click', () => {
             controls.autoRotate = false;
-            btnAutoRotate.textContent = 'Auto Rotate: OFF';
+            btnAutoRotate.textContent = 'Putar Otomatis: Mati';
             btnAutoRotate.classList.remove('active-toggle');
             camera.position.set(0, 0.35, 5.2);
             controls.target.set(0, 0, 0);
@@ -1477,7 +1530,7 @@
             camera.position.set(3.4, 2.4, 4.6);
             controls.target.set(0, 0, 0);
             controls.autoRotate = true;
-            btnAutoRotate.textContent = 'Auto Rotate: ON';
+            btnAutoRotate.textContent = 'Putar Otomatis: Aktif';
             btnAutoRotate.classList.add('active-toggle');
             controls.update();
         });
