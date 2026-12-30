@@ -1016,6 +1016,24 @@
         .hero-member .hero-member-logo { display: inline-flex; background: #ffffff; border-radius: 8px; padding: 6px 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
         .hero-member .hero-member-logo img { display: block; height: 30px; width: auto; max-width: 56vw; object-fit: contain; filter: brightness(1.05); }
         @media screen and (max-width: 600px) { .hero-member .hero-member-logo img { height: 24px; } }
+    
+        /* ===== Revisi 9 ===== */
+        .footer-grid { display: flex; justify-content: flex-end; }
+        .footer .contact-col { max-width: 340px; }
+    
+        /* ===== Revisi 10 ===== */
+        .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 28px; }
+        .footer-logo img { height: 56px; width: auto; max-width: 100%; }
+    
+        /* ===== Revisi 11: menu HP/tablet melayang, halaman tidak tergeser ===== */
+        .navbar .menu > li.menu-wa { display: none; }
+        @media screen and (max-width: 1199px) {
+            .navbar.menu-open .menu { position: absolute; top: 100%; left: 0; right: 0; width: auto; margin: 0; box-sizing: border-box; padding: 18px 5% 22px; background: #ffffff; border-top: 1px solid var(--cpp-border); box-shadow: 0 18px 30px rgba(18, 38, 64, 0.18); max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; z-index: 1000; }
+            .navbar.menu-open > .btn-wa-nav { display: none; }
+            .navbar .menu > li.menu-wa { display: block; flex-shrink: 0; }
+            .navbar .menu > li.menu-wa .btn-wa-nav { display: flex; justify-content: center; width: 100%; box-sizing: border-box; color: #ffffff; }
+            .navbar .menu > li { flex-shrink: 0; }
+        }
     </style>
 </head>
 <body>
@@ -1034,12 +1052,6 @@
                 <a href="#" class="active">Produk <span class="arrow-down">&#9662;</span></a>
                 <ul class="dropdown-menu">
                     <li>
-                        <a href="../AlexShield/alexshield.html">
-                            <strong>AlexShield</strong>
-                            <span>Aplikasi Dinding</span>
-                        </a>
-                    </li>
-                    <li>
                         <a href="../AlexRoof/alexroof.html">
                             <strong>AlexRoof</strong>
                             <span>Aplikasi Atap</span>
@@ -1048,13 +1060,13 @@
                     <li>
                         <a href="../AlexDeck/alexdeck.html">
                             <strong>AlexDeck</strong>
-                            <span>Aplikasi Atap</span>
+                            <span>Aplikasi Dek Lantai Cor</span>
                         </a>
                     </li>
                     <li>
-                        <a href="../AlexRoll/alexroll.html" class="current-item">
-                            <strong>AlexRoll</strong>
-                            <span>Aplikasi Plat Talang</span>
+                        <a href="../AlexShield/alexshield.html">
+                            <strong>AlexShield</strong>
+                            <span>Aplikasi Dinding</span>
                         </a>
                     </li>
                     <li>
@@ -1067,6 +1079,12 @@
                         <a href="../AlexReng/alexreng.html">
                             <strong>AlexReng</strong>
                             <span>Reng Atap Baja Ringan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../AlexRoll/alexroll.html" class="current-item">
+                            <strong>AlexRoll</strong>
+                            <span>Aplikasi Plat Talang</span>
                         </a>
                     </li>
                 </ul>
@@ -1255,14 +1273,6 @@
             </div>
 
             <div class="other-grid">
-                <a href="../AlexShield/alexshield.html" class="other-card reveal-up delay-1">
-                    <div>
-                        <span>Aplikasi: Dinding</span>
-                        <h4>ALEXSHIELD</h4>
-                    </div>
-                    <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
-                </a>
-
                 <a href="../AlexRoof/alexroof.html" class="other-card reveal-up delay-2">
                     <div>
                         <span>Aplikasi: Atap</span>
@@ -1273,8 +1283,16 @@
 
                 <a href="../AlexDeck/alexdeck.html" class="other-card reveal-up delay-2">
                     <div>
-                        <span>Aplikasi: Atap</span>
+                        <span>Aplikasi: Dek Lantai Cor</span>
                         <h4>ALEXDECK</h4>
+                    </div>
+                    <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
+                </a>
+
+                <a href="../AlexShield/alexshield.html" class="other-card reveal-up delay-1">
+                    <div>
+                        <span>Aplikasi: Dinding</span>
+                        <h4>ALEXSHIELD</h4>
                     </div>
                     <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
                 </a>
@@ -1304,32 +1322,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-brand">
-                    <img src="logocpp.png" alt="CV. Cipta Padma Pratama">
-                    <p>Solusi Terpadu untuk Material dan Aplikasi Bangunan. Distributor resmi produk baja ringan dan atap berstandar SNI skala nasional.</p>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Navigasi</h4>
-                    <ul>
-                        <li><a href="../Homepage/index.html">Beranda</a></li>
-                        <li><a href="../About%20Us/about_us.html">Tentang Kami</a></li>
-                        <li><a href="https://wa.me/6281196208886" target="_blank">Hubungi Kami</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Produk Kami</h4>
-                    <ul>
-                        <li><a href="../AlexShield/alexshield.html">AlexShield</a></li>
-                        <li><a href="../AlexRoof/alexroof.html">AlexRoof</a></li>
-                        <li><a href="../AlexDeck/alexdeck.html">AlexDeck</a></li>
-                        <li><a href="../AlexRoll/alexroll.html">AlexRoll</a></li>
-                        <li><a href="../AlexTruss/alextruss.html">AlexTruss</a></li>
-                        <li><a href="../AlexReng/alexreng.html">AlexReng</a></li>
-                    </ul>
-                </div>
-
+                <div class="footer-logo"><img src="logocpp.png" alt="CV. Cipta Padma Pratama"></div>
                 <div class="footer-col contact-col">
                     <h4>Kontak</h4>
                     <ul>
@@ -1593,6 +1586,24 @@
                 btn.setAttribute('aria-expanded', nav.classList.toggle('menu-open'));
                 nav.querySelectorAll('.dropdown.open').forEach(function (d) { d.classList.remove('open'); });
             });
+        })();
+    </script>
+<script>
+        (function () {
+            var nav = document.querySelector('.navbar'), menu = nav.querySelector('.menu'), btn = nav.querySelector('.nav-toggle');
+            var wa = nav.querySelector(':scope > .btn-wa-nav');
+            if (wa) {
+                var li = document.createElement('li');
+                li.className = 'menu-wa';
+                li.appendChild(wa.cloneNode(true));
+                menu.appendChild(li);
+            }
+            function close() {
+                nav.classList.remove('menu-open');
+                btn.setAttribute('aria-expanded', 'false');
+                nav.querySelectorAll('.dropdown.open').forEach(function (d) { d.classList.remove('open'); });
+            }
+            document.addEventListener('click', function (e) { if (!nav.contains(e.target)) close(); });
         })();
     </script>
 </body>
