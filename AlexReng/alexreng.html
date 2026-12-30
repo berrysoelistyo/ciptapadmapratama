@@ -2188,6 +2188,24 @@
     
         /* Ukuran gambar penampang seperti versi asli */
         .drawing-image-wrap { max-width: 440px; margin: 0 auto; padding: 10px 0; }
+    
+        /* ===== Revisi 9 ===== */
+        .footer-grid { display: flex; justify-content: flex-end; }
+        .footer .contact-col { max-width: 340px; }
+    
+        /* ===== Revisi 10 ===== */
+        .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 28px; }
+        .footer-logo img { height: 56px; width: auto; max-width: 100%; }
+    
+        /* ===== Revisi 11: menu HP/tablet melayang, halaman tidak tergeser ===== */
+        .navbar .menu > li.menu-wa { display: none; }
+        @media screen and (max-width: 1199px) {
+            .navbar.menu-open .menu { position: absolute; top: 100%; left: 0; right: 0; width: auto; margin: 0; box-sizing: border-box; padding: 18px 5% 22px; background: #ffffff; border-top: 1px solid var(--cpp-border); box-shadow: 0 18px 30px rgba(18, 38, 64, 0.18); max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; z-index: 1000; }
+            .navbar.menu-open > .btn-wa-nav { display: none; }
+            .navbar .menu > li.menu-wa { display: block; flex-shrink: 0; }
+            .navbar .menu > li.menu-wa .btn-wa-nav { display: flex; justify-content: center; width: 100%; box-sizing: border-box; color: #ffffff; }
+            .navbar .menu > li { flex-shrink: 0; }
+        }
     </style>
 </head>
 <body>
@@ -2206,12 +2224,6 @@
                 <a href="#" class="active">Produk <span class="arrow-down">&#9662;</span></a>
                 <ul class="dropdown-menu">
                     <li>
-                        <a href="../AlexShield/alexshield.html">
-                            <strong>AlexShield</strong>
-                            <span>Aplikasi Dinding</span>
-                        </a>
-                    </li>
-                    <li>
                         <a href="../AlexRoof/alexroof.html">
                             <strong>AlexRoof</strong>
                             <span>Aplikasi Atap</span>
@@ -2220,13 +2232,13 @@
                     <li>
                         <a href="../AlexDeck/alexdeck.html">
                             <strong>AlexDeck</strong>
-                            <span>Aplikasi Atap</span>
+                            <span>Aplikasi Dek Lantai Cor</span>
                         </a>
                     </li>
                     <li>
-                        <a href="../AlexRoll/alexroll.html">
-                            <strong>AlexRoll</strong>
-                            <span>Aplikasi Plat Talang</span>
+                        <a href="../AlexShield/alexshield.html">
+                            <strong>AlexShield</strong>
+                            <span>Aplikasi Dinding</span>
                         </a>
                     </li>
                     <li>
@@ -2239,6 +2251,12 @@
                         <a href="../AlexReng/alexreng.html" class="current-item">
                             <strong>AlexReng</strong>
                             <span>Reng Atap Baja Ringan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../AlexRoll/alexroll.html">
+                            <strong>AlexRoll</strong>
+                            <span>Aplikasi Plat Talang</span>
                         </a>
                     </li>
                 </ul>
@@ -2319,7 +2337,7 @@
                         </div>
                         <div class="metric-box">
                             <span>Lebar Dasar</span>
-                            <strong>45 mm</strong>
+                            <strong>46 mm</strong>
                         </div>
                         <div class="metric-box">
                             <span>Lebar Puncak</span>
@@ -2361,7 +2379,7 @@
                         <span>Satuan dalam Milimeter (mm)</span>
                     </div>
                     <div class="drawing-image-wrap">
-                        <img src="ukuran_alextruss_reng30.png" alt="Diagram Ukuran Penampang AlexReng - Tinggi 30 mm, Lebar Dasar 45 mm, Lebar Puncak 16 mm">
+                        <img src="ukuran_alextruss_reng30.png" alt="Diagram Ukuran Penampang AlexReng - Tinggi 30 mm, Lebar Dasar 46 mm, Lebar Puncak 16 mm">
                     </div>
                 </div>
 
@@ -2403,7 +2421,7 @@
                         </tr>
                         <tr>
                             <th>Lebar Dasar Total</th>
-                            <td><strong>45 mm</strong></td>
+                            <td><strong>46 mm</strong></td>
                         </tr>
                         <tr>
                             <th>Lebar Puncak</th>
@@ -2446,14 +2464,6 @@
             </div>
 
             <div class="other-grid">
-                <a href="../AlexShield/alexshield.html" class="other-card reveal-up delay-1">
-                    <div>
-                        <span>Aplikasi: Dinding</span>
-                        <h4>ALEXSHIELD</h4>
-                    </div>
-                    <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
-                </a>
-
                 <a href="../AlexRoof/alexroof.html" class="other-card reveal-up delay-2">
                     <div>
                         <span>Aplikasi: Atap</span>
@@ -2464,16 +2474,16 @@
 
                 <a href="../AlexDeck/alexdeck.html" class="other-card reveal-up delay-2">
                     <div>
-                        <span>Aplikasi: Atap</span>
+                        <span>Aplikasi: Dek Lantai Cor</span>
                         <h4>ALEXDECK</h4>
                     </div>
                     <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
                 </a>
 
-                <a href="../AlexRoll/alexroll.html" class="other-card reveal-up delay-3">
+                <a href="../AlexShield/alexshield.html" class="other-card reveal-up delay-1">
                     <div>
-                        <span>Aplikasi: Plat Talang</span>
-                        <h4>ALEXROLL</h4>
+                        <span>Aplikasi: Dinding</span>
+                        <h4>ALEXSHIELD</h4>
                     </div>
                     <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
                 </a>
@@ -2485,6 +2495,14 @@
                     </div>
                     <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
                 </a>
+
+                <a href="../AlexRoll/alexroll.html" class="other-card reveal-up delay-3">
+                    <div>
+                        <span>Aplikasi: Plat Talang</span>
+                        <h4>ALEXROLL</h4>
+                    </div>
+                    <div class="other-card-link">Lihat Spesifikasi &rarr;</div>
+                </a>
             </div>
         </div>
     </section>
@@ -2493,32 +2511,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-brand">
-                    <img src="logocpp.png" alt="CV. Cipta Padma Pratama">
-                    <p>Solusi Terpadu untuk Material dan Aplikasi Bangunan. Distributor resmi produk baja ringan dan atap berstandar SNI skala nasional.</p>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Navigasi</h4>
-                    <ul>
-                        <li><a href="../Homepage/index.html">Beranda</a></li>
-                        <li><a href="../About%20Us/about_us.html">Tentang Kami</a></li>
-                        <li><a href="https://wa.me/6281196208886" target="_blank">Hubungi Kami</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Produk Kami</h4>
-                    <ul>
-                        <li><a href="../AlexShield/alexshield.html">AlexShield</a></li>
-                        <li><a href="../AlexRoof/alexroof.html">AlexRoof</a></li>
-                        <li><a href="../AlexDeck/alexdeck.html">AlexDeck</a></li>
-                        <li><a href="../AlexRoll/alexroll.html">AlexRoll</a></li>
-                        <li><a href="../AlexTruss/alextruss.html">AlexTruss</a></li>
-                        <li><a href="../AlexReng/alexreng.html">AlexReng</a></li>
-                    </ul>
-                </div>
-
+                <div class="footer-logo"><img src="logocpp.png" alt="CV. Cipta Padma Pratama"></div>
                 <div class="footer-col contact-col">
                     <h4>Kontak</h4>
                     <ul>
@@ -2643,20 +2636,28 @@
             const startZ = -lengthZ / 2 + marginZ;
             const endZ = lengthZ / 2 - marginZ;
 
-            let z = startZ;
-            let flip = false;
-
-            while (z + stepZ <= endZ + 0.001) {
-                const zNext = z + stepZ;
-                if (!flip) {
-                    // Kaki kiri miring dari (-halfX, z) ke (+halfX, zNext)
-                    group.add(createEmbossedBar(-halfX, z, halfX, zNext, ribWidth, ribHeight, material));
-                } else {
-                    // Kaki kanan miring balik dari (+halfX, z) ke (-halfX, zNext)
-                    group.add(createEmbossedBar(halfX, z, -halfX, zNext, ribWidth, ribHeight, material));
-                }
-                z = zNext;
-                flip = !flip;
+            const pitch = stepZ;
+            const h = halfX;
+            const count = 10;                        // 10 motif: paling kiri ∧, paling kanan ∨
+            const slot = (endZ - startZ) / count;
+            const len = slot * 0.8;                  // sisanya jeda, motif tidak tersambung
+            const shape = [[0, -1], [0.1, -0.95], [0.2, -0.75], [0.3, -0.1], [0.39, 0.7], [0.46, 0.98], [0.55, 0.98],
+                           [0.63, 0.72], [0.73, -0.05], [0.82, -0.72], [0.9, -0.93], [1, -1]];
+            const radius = ribWidth * 0.3;
+            for (let i = 0; i < count; i++) {
+                const side = i % 2 === 0 ? 1 : -1;   // bergantian ∧ dan ∨
+                const z0 = startZ + i * slot + (slot - len) / 2;
+                const pts = shape.map(function (p) { return new THREE.Vector3(p[1] * h * side, 0, z0 + p[0] * len); });
+                const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+                const mark = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, radius, 12, false), material);
+                mark.scale.y = 0.6;
+                group.add(mark);
+                [pts[0], pts[pts.length - 1]].forEach(function (p) {
+                    const end = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 8), material);
+                    end.position.copy(p);
+                    end.scale.y = 0.6;
+                    group.add(end);
+                });
             }
 
             return group;
@@ -2833,10 +2834,10 @@
                 const t = 0.95; // Ketebalan plat dalam mm
                 const lengthZ = 3.65;
 
-                // Profil Reng 30: lebar dasar 45 mm (-22.5 s/d +22.5), tinggi 30 mm, lebar puncak 16 mm (-8 s/d +8)
+                // Profil Reng 30: lebar dasar 46 mm (-23 s/d +23), tinggi 30 mm, lebar puncak 16 mm (-8 s/d +8)
                 // Dilengkapi alur pengaku di tengah puncak atas & alur tepi pada kedua sisi miring
                 const centerline = [
-                    [-22.5, 0.0],    // Kaki luar kiri
+                    [-23.0, 0.0],    // Kaki luar kiri
                     [-15.5, 0.0],    // Lipatan kaki dalam kiri
                     [-14.3, 4.5],
                     [-13.3, 5.4],    // Alur pengaku bawah sisi miring kiri
@@ -2857,7 +2858,7 @@
                     [13.3, 5.4],     // Alur pengaku bawah sisi miring kanan
                     [14.3, 4.5],
                     [15.5, 0.0],     // Lipatan kaki dalam kanan
-                    [22.5, 0.0]      // Kaki luar kanan
+                    [23.0, 0.0]      // Kaki luar kanan
                 ];
 
                 const outerPts = [];
@@ -2903,18 +2904,18 @@
 
                 // Sudut kemiringan dinding reng: deltaX = 7.5 mm, deltaY = 30 mm
                 const slopeAngle = Math.atan2(30.0, 7.5); // ~75.96 derajat
-                const slopeBandWidth = 17.5 * s;
+                const slopeBandWidth = 9.5 * s;
 
                 // Sisi miring kanan (menghadap ke +X, +Y)
                 const rightEmboss = createChevronEmbossGroup({
                     bandWidth: slopeBandWidth,
                     lengthZ: lengthZ,
-                    stepZ: 0.36,
+                    stepZ: 0.56,
                     ribWidth: 0.052,
                     ribHeight: 0.022,
                     material: material
                 });
-                rightEmboss.position.set(11.85 * s, 0.2 * s, 0);
+                rightEmboss.position.set(12.2 * s, 0.2 * s, 0);
                 rightEmboss.rotation.z = -slopeAngle;
                 embossGroup.add(rightEmboss);
 
@@ -2922,12 +2923,12 @@
                 const leftEmboss = createChevronEmbossGroup({
                     bandWidth: slopeBandWidth,
                     lengthZ: lengthZ,
-                    stepZ: 0.36,
+                    stepZ: 0.56,
                     ribWidth: 0.052,
                     ribHeight: 0.022,
                     material: material
                 });
-                leftEmboss.position.set(-11.85 * s, 0.2 * s, 0);
+                leftEmboss.position.set(-12.2 * s, 0.2 * s, 0);
                 leftEmboss.rotation.z = slopeAngle;
                 embossGroup.add(leftEmboss);
 
@@ -2980,6 +2981,24 @@
                 btn.setAttribute('aria-expanded', nav.classList.toggle('menu-open'));
                 nav.querySelectorAll('.dropdown.open').forEach(function (d) { d.classList.remove('open'); });
             });
+        })();
+    </script>
+<script>
+        (function () {
+            var nav = document.querySelector('.navbar'), menu = nav.querySelector('.menu'), btn = nav.querySelector('.nav-toggle');
+            var wa = nav.querySelector(':scope > .btn-wa-nav');
+            if (wa) {
+                var li = document.createElement('li');
+                li.className = 'menu-wa';
+                li.appendChild(wa.cloneNode(true));
+                menu.appendChild(li);
+            }
+            function close() {
+                nav.classList.remove('menu-open');
+                btn.setAttribute('aria-expanded', 'false');
+                nav.querySelectorAll('.dropdown.open').forEach(function (d) { d.classList.remove('open'); });
+            }
+            document.addEventListener('click', function (e) { if (!nav.contains(e.target)) close(); });
         })();
     </script>
 </body>
