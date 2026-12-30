@@ -1027,12 +1027,6 @@
                     <!-- 1. Ganti isi <ul class="dropdown-menu"> di navbar menjadi 4 item ini: -->
                 <ul class="dropdown-menu">
                     <li>
-                        <a href="../AlexShield/alexshield.html">
-                            <strong>AlexShield</strong>
-                            <span>Aplikasi Dinding</span>
-                        </a>
-                    </li>
-                    <li>
                         <a href="../AlexRoof/alexroof.html">
                             <strong>AlexRoof</strong>
                             <span>Aplikasi Atap</span>
@@ -1041,13 +1035,13 @@
                     <li>
                         <a href="../AlexDeck/alexdeck.html">
                             <strong>AlexDeck</strong>
-                            <span>Aplikasi Atap</span>
+                            <span>Aplikasi Dek Lantai Cor</span>
                         </a>
                     </li>
                     <li>
-                        <a href="../AlexRoll/alexroll.html">
-                            <strong>AlexRoll</strong>
-                            <span>Aplikasi Plat Talang</span>
+                        <a href="../AlexShield/alexshield.html">
+                            <strong>AlexShield</strong>
+                            <span>Aplikasi Dinding</span>
                         </a>
                     </li>
                     <li>
@@ -1060,6 +1054,12 @@
                         <a href="../AlexReng/alexreng.html">
                             <strong>AlexReng</strong>
                             <span>Reng Atap Baja Ringan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../AlexRoll/alexroll.html">
+                            <strong>AlexRoll</strong>
+                            <span>Aplikasi Plat Talang</span>
                         </a>
                     </li>
                 </ul>
@@ -1088,7 +1088,7 @@
                 <span class="hero-member-logo"><img src="logoalexindo_navbar.jpg" alt="Alexindo Group" onerror="this.onerror=null;this.src='logoalexindo.png'"></span>
             </span>
             <h1>Solusi Terpadu untuk<br>Material dan Aplikasi Bangunan</h1>
-            <p>Menyediakan material baja ringan dan penutup atap berstandar SNI dengan presisi tinggi untuk kekuatan struktur dan ketahanan jangka panjang bangunan Anda.</p>
+            <p>Menyediakan material baja ringan dan penutup atap berstandar SNI dengan presisi tinggi<br> untuk mendukung kekuatan struktur dan ketahanan jangka panjang bangunan Anda.</p>
         </div>
     </header>
 
@@ -1121,31 +1121,48 @@
                 max-height: 100%;
                 object-fit: contain;
             }
-        </style>
+        
+        /* ===== Revisi 9 ===== */
+        .products-section .section-heading .eyebrow-label { font-size: 26px; letter-spacing: 3px; margin-bottom: 0; }
+        .hero-content p { max-width: 860px; margin-left: auto; margin-right: auto; }
+        @media screen and (max-width: 600px) { .hero-content p br { display: none; } .products-section .section-heading .eyebrow-label { font-size: 20px; } }
+    
+        /* ===== Revisi 9 ===== */
+        .footer-grid { display: flex; justify-content: flex-end; }
+        .footer .contact-col { max-width: 340px; }
+    
+        /* ===== Revisi 10 ===== */
+        .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 28px; }
+        .footer-logo img { height: 56px; width: auto; max-width: 100%; }
+        .cta-banner { display: flex; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; gap: 24px; }
+        .cta-banner > div:first-child { flex: 1; min-width: 0; }
+        .cta-banner .social-stack { flex-shrink: 0; }
+        @media screen and (min-width: 1200px) {
+            .cta-banner { padding-left: 40px; padding-right: 40px; }
+            .cta-banner > div:first-child { max-width: none; }
+            .cta-banner p { white-space: nowrap; max-width: none; font-size: clamp(11.5px, 0.95vw, 14.5px); }
+            .cta-banner .btn-social { width: 180px; } .cta-banner h3 { font-size: clamp(22px, 2vw, 30px); }
+        }
+        @media screen and (max-width: 800px) { .cta-banner { flex-direction: column; text-align: center; } .cta-banner p { font-size: 14px; } }
+    
+        /* ===== Revisi 11: menu HP/tablet melayang, halaman tidak tergeser ===== */
+        .navbar .menu > li.menu-wa { display: none; }
+        @media screen and (max-width: 1199px) {
+            .navbar.menu-open .menu { position: absolute; top: 100%; left: 0; right: 0; width: auto; margin: 0; box-sizing: border-box; padding: 18px 5% 22px; background: #ffffff; border-top: 1px solid var(--cpp-border); box-shadow: 0 18px 30px rgba(18, 38, 64, 0.18); max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; z-index: 1000; }
+            .navbar.menu-open > .btn-wa-nav { display: none; }
+            .navbar .menu > li.menu-wa { display: block; flex-shrink: 0; }
+            .navbar .menu > li.menu-wa .btn-wa-nav { display: flex; justify-content: center; width: 100%; box-sizing: border-box; color: #ffffff; }
+            .navbar .menu > li { flex-shrink: 0; }
+        }
+    </style>
 
         <div class="container-wide">
             <div class="section-heading reveal-up">
                 <span class="eyebrow-label">Lini Produk Kami</span>
-                <h2>Solusi Lengkap Material Konstruksi</h2>
             </div>
 
             <div class="product-cards-grid">
                 <div class="product-card reveal-up delay-1">
-                    <div>
-                        <div class="product-thumb">
-                            <img src="alexshield.jpeg" alt="AlexShield - Aplikasi Dinding">
-                        </div>
-                        <span class="product-badge">Aplikasi: Dinding</span>
-                        <h3>ALEXSHIELD</h3>
-                        <p>Penutup dinding baja bergelombang dengan lebar efektif 1000 mm untuk perlindungan bangunan industri maupun komersial.</p>
-                    </div>
-                    <div class="product-card-footer">
-                        <span class="spec-tag">Lihat Spesifikasi</span>
-                        <a href="../AlexShield/alexshield.html" class="btn-circle-arrow" title="Detail AlexShield">&rarr;</a>
-                    </div>
-                </div>
-
-                <div class="product-card reveal-up delay-2">
                     <div>
                         <div class="product-thumb">
                             <img src="alexroof.jpg" alt="AlexRoof - Aplikasi Atap">
@@ -1160,12 +1177,12 @@
                     </div>
                 </div>
 
-                <div class="product-card reveal-up delay-3">
+                <div class="product-card reveal-up delay-2">
                     <div>
                         <div class="product-thumb">
-                            <img src="alexdeck.jpg" alt="AlexDeck - Aplikasi Atap">
+                            <img src="alexdeck.jpg" alt="AlexDeck - Dek Lantai Cor">
                         </div>
-                        <span class="product-badge">Aplikasi: Atap</span>
+                        <span class="product-badge">Aplikasi: Dek Lantai Cor</span>
                         <h3>ALEXDECK</h3>
                         <p>Profil baja rusuk tinggi 47 mm dengan motif emboss, ketebalan 0.55 - 0.75 mm dan panjang sesuai pesanan.</p>
                     </div>
@@ -1175,22 +1192,22 @@
                     </div>
                 </div>
 
-                <div class="product-card reveal-up delay-1">
+                <div class="product-card reveal-up delay-3">
                     <div>
                         <div class="product-thumb">
-                            <img src="alexroll.jpg" alt="AlexRoll - Aplikasi Plat Talang">
+                            <img src="alexshield.jpeg" alt="AlexShield - Aplikasi Dinding">
                         </div>
-                        <span class="product-badge">Aplikasi: Plat Talang</span>
-                        <h3>ALEXROLL</h3>
-                        <p>Lembaran gulungan baja berkualitas tinggi yang fleksibel, anti-karat, dan ideal untuk kebutuhan talang air maupun penutup sambungan.</p>
+                        <span class="product-badge">Aplikasi: Dinding</span>
+                        <h3>ALEXSHIELD</h3>
+                        <p>Penutup dinding baja bergelombang dengan lebar efektif 1000 mm untuk perlindungan bangunan industri maupun komersial.</p>
                     </div>
                     <div class="product-card-footer">
                         <span class="spec-tag">Lihat Spesifikasi</span>
-                        <a href="../AlexRoll/alexroll.html" class="btn-circle-arrow" title="Detail AlexRoll">&rarr;</a>
+                        <a href="../AlexShield/alexshield.html" class="btn-circle-arrow" title="Detail AlexShield">&rarr;</a>
                     </div>
                 </div>
 
-                <div class="product-card reveal-up delay-2">
+                <div class="product-card reveal-up delay-1">
                     <div>
                         <div class="product-thumb" id="alextrussThumbSlider">
                             <div class="truss-auto-slide active">
@@ -1207,7 +1224,7 @@
                     </div>
                 </div>
 
-                <div class="product-card reveal-up delay-3">
+                <div class="product-card reveal-up delay-2">
                     <div>
                         <div class="product-thumb">
                             <img src="alextruss_reng30.jpg" alt="AlexReng - Reng Atap">
@@ -1221,6 +1238,22 @@
                         <a href="../AlexReng/alexreng.html" class="btn-circle-arrow" title="Detail AlexReng">&rarr;</a>
                     </div>
                 </div>
+
+                <div class="product-card reveal-up delay-3">
+                    <div>
+                        <div class="product-thumb">
+                            <img src="alexroll.jpg" alt="AlexRoll - Aplikasi Plat Talang">
+                        </div>
+                        <span class="product-badge">Aplikasi: Plat Talang</span>
+                        <h3>ALEXROLL</h3>
+                        <p>Lembaran gulungan baja berkualitas tinggi yang fleksibel, anti-karat, dan ideal untuk kebutuhan talang air maupun penutup sambungan.</p>
+                    </div>
+                    <div class="product-card-footer">
+                        <span class="spec-tag">Lihat Spesifikasi</span>
+                        <a href="../AlexRoll/alexroll.html" class="btn-circle-arrow" title="Detail AlexRoll">&rarr;</a>
+                    </div>
+                </div>
+
             </div>
         </div>
 
@@ -1239,54 +1272,7 @@
         </script>
     </section>
 
-    <!-- SECTION 2: ABOUT US & QUALITY COMMITMENT -->
-    <section class="editorial-section">
-        <div class="container">
-            <!-- Baris 1: Foto3.jpeg + About Us -->
-            <div class="editorial-row">
-                <div class="editorial-media-single reveal-left">
-                    <div class="photo-frame">
-                        <img src="Foto3.jpeg" alt="Stok Gulungan Baja CV. Cipta Padma Pratama">
-                    </div>
-                </div>
-
-                <div class="editorial-text reveal-right delay-1">
-                    <span class="eyebrow-label">Tentang Kami</span>
-                    <h2>Mitra Tepercaya untuk Kebutuhan Konstruksi Anda</h2>
-                    <p> <strong>CV. Cipta Padma Pratama</strong> hadir sebagai distributor resmi produk Alexindo Group meliputi Alexindo, Alcomexindo, Alex Truss, AlexReng, AlexRoof, dan AlexDeck.</p>
-                    <p>Kami mengedepankan kualitas produk, komitmen pelayanan, serta ketersediaan stok berkelanjutan untuk mendukung kelancaran setiap proyek konstruksi.</p>
-                    <a href="../About%20Us/about_us.html" class="link-arrow">Visi dan misi <span>&rarr;</span></a>
-                </div>
-            </div>
-
-            <!-- Baris 2: Quality Commitment + Kolase Foto 4, 5, 6 -->
-            <div class="editorial-row">
-                <div class="editorial-text reveal-left">
-                    <span class="eyebrow-label">Komitmen Mutu</span>
-                    <h2>Dirancang untuk Kekuatan dan Ketahanan Jangka Panjang</h2>
-                    <p>Kualitas bukan sekadar pilihan, melainkan sebuah komitmen. Setiap material yang kami distribusikan bersifat ekonomis, bebas perawatan rutin, ramah lingkungan, dan jauh lebih tahan lama dibanding material konvensional.</p>
-                </div>
-
-                <div class="editorial-collage">
-                    <div class="collage-left-stack">
-                        <div class="photo-frame sm-radius reveal-up delay-1">
-                            <img src="Foto5.jpeg" alt="Penanganan Material Baja Ringan">
-                        </div>
-                        <div class="photo-frame sm-radius reveal-up delay-2">
-                            <img src="Foto6.jpeg" alt="Detail Presisi Profil Baja">
-                        </div>
-                    </div>
-                    <div class="collage-right-main">
-                        <div class="photo-frame reveal-right delay-2">
-                            <img src="Foto4.jpeg" alt="Fasilitas Produksi Pembentukan Rol">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 3: CTA BANNER & MITRA LOGO -->
+        <!-- SECTION 3: CTA BANNER & MITRA LOGO -->
     <section class="closing-section">
         <div class="container">
             <!-- CTA Banner Elegan -->
@@ -1306,19 +1292,6 @@
                     </a>
                 </div>
             </div>
-
-            <!-- 3 Logo Mitra di Bagian Akhir -->
-            <div class="partners-strip">
-                <span class="eyebrow-label">Mitra Tepercaya Kami</span>
-                <div class="partners-logos">
-                    <div class="partner-logo-item">
-                        <img src="logosinarmas.png" alt="Sinarmas Agribusiness and Food">
-                    </div>
-                    <div class="partner-logo-item">
-                        <img src="logokaryamas.jpg" alt="Karyamas Plantation">
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -1326,31 +1299,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-brand">
-                    <img src="logocpp.png" alt="CV. Cipta Padma Pratama">
-                    <p>Solusi Terpadu untuk Material dan Aplikasi Bangunan. Distributor resmi produk baja ringan dan atap berstandar SNI skala nasional.</p>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Navigasi</h4>
-                    <ul>
-                        <li><a href="../About%20Us/about_us.html">Tentang Kami</a></li>
-                        <li><a href="https://wa.me/6281196208886" target="_blank">Hubungi Kami</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Produk Kami</h4>
-                    <ul>
-                        <li><a href="../AlexShield/alexshield.html">AlexShield</a></li>
-                        <li><a href="../AlexRoof/alexroof.html">AlexRoof</a></li>
-                        <li><a href="../AlexDeck/alexdeck.html">AlexDeck</a></li>
-                        <li><a href="../AlexRoll/alexroll.html">AlexRoll</a></li>
-                        <li><a href="../AlexTruss/alextruss.html">AlexTruss</a></li>
-                        <li><a href="../AlexReng/alexreng.html">AlexReng</a></li>
-                    </ul>
-                </div>
-
+                <div class="footer-logo"><img src="logocpp.png" alt="CV. Cipta Padma Pratama"></div>
                 <div class="footer-col contact-col">
                     <h4>Kontak</h4>
                     <ul>
@@ -1410,6 +1359,24 @@
                 btn.setAttribute('aria-expanded', nav.classList.toggle('menu-open'));
                 nav.querySelectorAll('.dropdown.open').forEach(function (d) { d.classList.remove('open'); });
             });
+        })();
+    </script>
+<script>
+        (function () {
+            var nav = document.querySelector('.navbar'), menu = nav.querySelector('.menu'), btn = nav.querySelector('.nav-toggle');
+            var wa = nav.querySelector(':scope > .btn-wa-nav');
+            if (wa) {
+                var li = document.createElement('li');
+                li.className = 'menu-wa';
+                li.appendChild(wa.cloneNode(true));
+                menu.appendChild(li);
+            }
+            function close() {
+                nav.classList.remove('menu-open');
+                btn.setAttribute('aria-expanded', 'false');
+                nav.querySelectorAll('.dropdown.open').forEach(function (d) { d.classList.remove('open'); });
+            }
+            document.addEventListener('click', function (e) { if (!nav.contains(e.target)) close(); });
         })();
     </script>
 </body>
