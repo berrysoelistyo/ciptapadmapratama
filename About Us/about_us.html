@@ -1028,6 +1028,72 @@
         .hero-member .hero-member-logo { display: inline-flex; background: #ffffff; border-radius: 8px; padding: 6px 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); }
         .hero-member .hero-member-logo img { display: block; height: 30px; width: auto; max-width: 56vw; object-fit: contain; filter: brightness(1.05); }
         @media screen and (max-width: 600px) { .hero-member .hero-member-logo img { height: 24px; } }
+    
+        /* ===== Revisi 9 ===== */
+        .partners-strip {
+            margin-top: 75px;
+            text-align: center;
+        }
+        .partners-strip .eyebrow-label {
+            margin-bottom: 32px;
+        }
+        .partners-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 85px;
+            flex-wrap: wrap;
+        }
+        .partner-logo-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+        }
+        .partner-logo-item img {
+            height: 135px;
+            max-width: 320px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            transition: transform 0.25s ease;
+        }
+        .partner-logo-item img:hover {
+            transform: scale(1.05);
+        }
+        .about-partners { padding: 10px 0 0; }
+        .about-partners .partners-strip { margin-top: 0; }
+        .partner-logo-item img:hover { transform: none; }
+        .partner-logo-item img[src="logokaryamas.jpg"] { filter: brightness(1.06) contrast(1.08); }
+        @media screen and (max-width: 600px) { .partners-logos { gap: 30px; } .partner-logo-item img { height: 90px; max-width: 70vw; } }
+    
+        /* ===== Revisi 9 ===== */
+        .footer-grid { display: flex; justify-content: flex-end; }
+        .footer .contact-col { max-width: 340px; }
+    
+        /* ===== Revisi 10 ===== */
+        .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 28px; }
+        .footer-logo img { height: 56px; width: auto; max-width: 100%; }
+        .cta-banner { display: flex; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; gap: 24px; }
+        .cta-banner > div:first-child { flex: 1; min-width: 0; }
+        .cta-banner .social-stack { flex-shrink: 0; }
+        @media screen and (min-width: 1200px) {
+            .cta-banner { padding-left: 40px; padding-right: 40px; }
+            .cta-banner > div:first-child { max-width: none; }
+            .cta-banner p { white-space: nowrap; max-width: none; font-size: clamp(11.5px, 0.95vw, 14.5px); }
+            .cta-banner .btn-social { width: 180px; } .cta-banner h3 { font-size: clamp(22px, 2vw, 30px); }
+        }
+        @media screen and (max-width: 800px) { .cta-banner { flex-direction: column; text-align: center; } .cta-banner p { font-size: 14px; } }
+    
+        /* ===== Revisi 11: menu HP/tablet melayang, halaman tidak tergeser ===== */
+        .navbar .menu > li.menu-wa { display: none; }
+        @media screen and (max-width: 1199px) {
+            .navbar.menu-open .menu { position: absolute; top: 100%; left: 0; right: 0; width: auto; margin: 0; box-sizing: border-box; padding: 18px 5% 22px; background: #ffffff; border-top: 1px solid var(--cpp-border); box-shadow: 0 18px 30px rgba(18, 38, 64, 0.18); max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; z-index: 1000; }
+            .navbar.menu-open > .btn-wa-nav { display: none; }
+            .navbar .menu > li.menu-wa { display: block; flex-shrink: 0; }
+            .navbar .menu > li.menu-wa .btn-wa-nav { display: flex; justify-content: center; width: 100%; box-sizing: border-box; color: #ffffff; }
+            .navbar .menu > li { flex-shrink: 0; }
+        }
     </style>
 </head>
 <body>
@@ -1046,12 +1112,6 @@
                 <a href="#">Produk <span class="arrow-down">&#9662;</span></a>
                 <ul class="dropdown-menu">
                     <li>
-                        <a href="../AlexShield/alexshield.html">
-                            <strong>AlexShield</strong>
-                            <span>Aplikasi Dinding</span>
-                        </a>
-                    </li>
-                    <li>
                         <a href="../AlexRoof/alexroof.html">
                             <strong>AlexRoof</strong>
                             <span>Aplikasi Atap</span>
@@ -1060,13 +1120,13 @@
                     <li>
                         <a href="../AlexDeck/alexdeck.html">
                             <strong>AlexDeck</strong>
-                            <span>Aplikasi Atap</span>
+                            <span>Aplikasi Dek Lantai Cor</span>
                         </a>
                     </li>
                     <li>
-                        <a href="../AlexRoll/alexroll.html">
-                            <strong>AlexRoll</strong>
-                            <span>Aplikasi Plat Talang</span>
+                        <a href="../AlexShield/alexshield.html">
+                            <strong>AlexShield</strong>
+                            <span>Aplikasi Dinding</span>
                         </a>
                     </li>
                     <li>
@@ -1081,6 +1141,12 @@
                             <span>Reng Atap Baja Ringan</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="../AlexRoll/alexroll.html">
+                            <strong>AlexRoll</strong>
+                            <span>Aplikasi Plat Talang</span>
+                        </a>
+                    </li>
                 </ul>
             </li>
         </ul>
@@ -1092,23 +1158,7 @@
         <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
 
-    <!-- PAGE HEADER CAROUSEL (FOTO 7, FOTO 8, FOTO 10 BERGANTIAN OTOMATIS) -->
-    <header class="page-hero">
-        <div class="hero-slides">
-            <div class="hero-slide slide-1"></div>
-            <div class="hero-slide slide-2"></div>
-            <div class="hero-slide slide-3"></div>
-        </div>
-        <div class="hero-overlay"></div>
-
-        <div class="page-hero-content">
-            <span class="eyebrow-light">Profil Perusahaan</span>
-            <h1>Tentang CV. Cipta Padma Pratama</h1>
-            <p>Distributor resmi material baja ringan dan penutup atap dari lini Alexindo Group untuk kebutuhan proyek konstruksi skala nasional.</p>
-        </div>
-    </header>
-
-    <!-- SECTION 1: COMPANY OVERVIEW (FOTO 10) -->
+        <!-- SECTION 1: COMPANY OVERVIEW (FOTO 10) -->
     <section class="overview-section">
         <div class="container">
             <div class="overview-row">
@@ -1119,8 +1169,8 @@
                 </div>
 
                 <div class="overview-text reveal-right delay-1">
-                    <span class="eyebrow-label">Siapa Kami</span>
-                    <h2>Berdedikasi Menyediakan Material Konstruksi yang Andal</h2>
+                    <span class="eyebrow-label">Tentang Kami</span>
+                    <h2>Komitmen Dalam Menyediakan Material Konstruksi yang Berkualitas</h2>
                     <p> <strong>CV. Cipta Padma Pratama</strong> beroperasi sebagai distributor resmi material baja ringan dan penutup atap dari <strong class="nowrap-brand">Alexindo Group</strong>.</p>
                     <p>Berbasis di BSD, Tangerang Selatan, kami melayani pengadaan material bagi kontraktor, pengembang properti, maupun proyek komersial dan industri di berbagai wilayah Indonesia.</p>
                     <p>Dengan dukungan tim yang berpengalaman serta sistem manajemen stok yang terencana, kami memastikan setiap pesanan tiba sesuai spesifikasi teknis dan jadwal pelaksanaan proyek Anda.</p>
@@ -1133,23 +1183,22 @@
     <section class="vision-mission-section">
         <div class="container">
             <div class="section-heading reveal-up">
-                <span class="eyebrow-label">Arah Kami</span>
             </div>
 
             <div class="vm-grid">
                 <!-- Kotak Vision -->
                 <div class="vm-card reveal-up delay-1">
                     <h3>Visi</h3>
-                    <p>Menjadi distributor material bangunan berbahan dasar baja ringan dan penutup atap terbaik yang diakui atas ketepatan spesifikasi, keandalan pasokan, serta standar pelayanan profesional dalam memenuhi kebutuhan konstruksi skala nasional.</p>
+                    <p>Menjadi perusahaan distributor produk baja ringan dan atap skala Nasional yang terdepan dan terpercaya</p>
                 </div>
 
                 <!-- Kotak Mission -->
                 <div class="vm-card reveal-up delay-2">
                     <h3>Misi</h3>
                     <ul class="mission-list">
-                        <li>Menyediakan material baja ringan dan atap metal berstandar SNI dengan presisi ukuran serta ketebalan yang terjamin.</li>
-                        <li>Menjaga ketersediaan stok secara berkelanjutan guna mendukung kelancaran jadwal pembangunan mitra proyek.</li>
-                        <li>Memberikan pelayanan konsultasi teknis, penawaran harga yang kompetitif, serta pengiriman yang aman dan tepat waktu.</li>
+                        <li>Menyediakan produk berkualitas tinggi dan terstandarisasi untuk memastikan keamanan dan kepuasan pelanggan</li>
+                        <li>Menjaga konsistensi mutu produk dan menjamin ketersediaan stok barang secara berkelanjutan</li>
+                        <li>Kemudahan dalam pemesanan, pengiriman cepat dan aman</li>
                     </ul>
                 </div>
             </div>
@@ -1161,15 +1210,13 @@
         <div class="container">
             <div class="standards-row">
                 <div class="standards-text reveal-left">
-                    <span class="eyebrow-label">Lini Produk Resmi dan Mutu</span>
                     <h2>Keunggulan Produk Kami</h2>
-                    <p>Seluruh material yang kami distribusikan diproduksi menggunakan teknologi <em>pembentukan rol</em> berpresisi tinggi dan didukung armada pengiriman terpadu langsung dari lini manufaktur <strong class="nowrap-brand">Alexindo Group</strong>:</p>
 
                     <ul class="advantage-list">
                         <li>Bahan baku berkualitas dan berstandar <strong>SNI</strong>, sehingga menghasilkan produk yang kuat dan tahan lama.</li>
                         <li>Ukuran dan ketebalan sangat presisi sesuai permintaan spesifikasi proyek.</li>
                         <li>Ekonomis, bebas perawatan rutin, tahan korosi, dan ramah lingkungan.</li>
-                        <li>Lebih tahan lama dibanding produk material konstruksi konvensional.</li>
+                        <li>Lebih tahan lama dibanding produk konvensional.</li>
                     </ul>
 
                     <div class="principal-box">
@@ -1205,6 +1252,23 @@
         </div>
     </section>
 
+    <!-- MITRA -->
+    <section class="about-partners">
+        <div class="container">
+            <div class="partners-strip">
+                <span class="eyebrow-label">Mitra Tepercaya Kami</span>
+                <div class="partners-logos">
+                    <div class="partner-logo-item">
+                        <img src="logosinarmas.png" alt="Sinarmas Agribusiness and Food">
+                    </div>
+                    <div class="partner-logo-item">
+                        <img src="logokaryamas.jpg" alt="Karyamas Plantation">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- SECTION 4: CTA BANNER -->
     <section class="closing-section">
         <div class="container">
@@ -1231,32 +1295,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-brand">
-                    <img src="logocpp.png" alt="CV. Cipta Padma Pratama">
-                    <p>Solusi Terpadu untuk Material dan Aplikasi Bangunan. Distributor resmi produk baja ringan dan atap berstandar SNI skala nasional.</p>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Navigasi</h4>
-                    <ul>
-                        <li><a href="../Homepage/index.html">Beranda</a></li>
-                        <li><a href="../About%20Us/about_us.html">Tentang Kami</a></li>
-                        <li><a href="https://wa.me/6281196208886" target="_blank">Hubungi Kami</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Produk Kami</h4>
-                    <ul>
-                        <li><a href="../AlexShield/alexshield.html">AlexShield</a></li>
-                        <li><a href="../AlexRoof/alexroof.html">AlexRoof</a></li>
-                        <li><a href="../AlexDeck/alexdeck.html">AlexDeck</a></li>
-                        <li><a href="../AlexRoll/alexroll.html">AlexRoll</a></li>
-                        <li><a href="../AlexTruss/alextruss.html">AlexTruss</a></li>
-                        <li><a href="../AlexReng/alexreng.html">AlexReng</a></li>
-                    </ul>
-                </div>
-
+                <div class="footer-logo"><img src="logocpp.png" alt="CV. Cipta Padma Pratama"></div>
                 <div class="footer-col contact-col">
                     <h4>Kontak</h4>
                     <ul>
@@ -1316,6 +1355,24 @@
                 btn.setAttribute('aria-expanded', nav.classList.toggle('menu-open'));
                 nav.querySelectorAll('.dropdown.open').forEach(function (d) { d.classList.remove('open'); });
             });
+        })();
+    </script>
+<script>
+        (function () {
+            var nav = document.querySelector('.navbar'), menu = nav.querySelector('.menu'), btn = nav.querySelector('.nav-toggle');
+            var wa = nav.querySelector(':scope > .btn-wa-nav');
+            if (wa) {
+                var li = document.createElement('li');
+                li.className = 'menu-wa';
+                li.appendChild(wa.cloneNode(true));
+                menu.appendChild(li);
+            }
+            function close() {
+                nav.classList.remove('menu-open');
+                btn.setAttribute('aria-expanded', 'false');
+                nav.querySelectorAll('.dropdown.open').forEach(function (d) { d.classList.remove('open'); });
+            }
+            document.addEventListener('click', function (e) { if (!nav.contains(e.target)) close(); });
         })();
     </script>
 </body>
